@@ -33,8 +33,8 @@ PAGES = {
     "us-cacrep-2024-internship": ("counseling-internship-hours", "Counseling internship hours", "counseling students in internship", "Counseling internship hours: 600 total, 240 direct"),
     "ca-on-crpo-rp": ("ontario-rp-qualifying-hours", "Ontario RP (Qualifying) hours", "RP (Qualifying) registrants in Ontario", "Ontario RP Qualifying hours: 450 client hours, 100 supervision"),
     "ca-on-crpo-independent": ("ontario-independent-practice-hours", "Ontario RP independent practice hours", "RPs working toward independent practice", "Ontario RP independent practice: 1,000 + 150 hours explained"),
-    "gb-bacp-accredited-r1": ("uk-bacp-accreditation-hours", "BACP accreditation hours (Route 1)", "counsellors in the UK", "BACP accreditation hours: 450 supervised practice hours explained"),
-    "au-pacfa-clinical": ("australia-pacfa-clinical-hours", "PACFA Clinical registration hours", "counsellors and psychotherapists in Australia", "PACFA Clinical registration: 750 client hours, 75 supervision"),
+    "gb-bacp-accredited-r1": ("uk-bacp-accreditation-hours", "BACP accreditation hours (Route 1)", "counsellors applying for BACP accreditation through Route 1", "BACP accreditation hours: 450 supervised practice hours explained"),
+    "au-pacfa-clinical": ("australia-pacfa-clinical-hours", "PACFA Clinical registration hours", "PACFA members applying for Clinical registration", "PACFA Clinical registration: 750 client hours, 75 supervision"),
 }
 GROUPS = [("United States", [k for k in PAGES if k.startswith(("ca-bbs", "tx-", "us-")) and "cacrep" not in k]),
           ("Students", [k for k in PAGES if "cacrep" in k]),
@@ -174,7 +174,7 @@ def clean_note(note):
         return ""
     note = re.sub(r"\s*\([^()]*(?:not modeled|not covered|no supervisor license|averages,|the policy speaks|a recommendation, not)[^()]*\)", "", note)
     parts = re.split(r"(?<=[.;]) (?=[A-Z])", note)
-    parts = [x for x in parts if not re.search(r"\bapp\b|\bpreset\b|\bLII\b|^Source|goal alone|rolling", x)]
+    parts = [x for x in parts if not re.search(r"\bapp\b|\bpreset\b|\bLII\b|^Source|goal alone|rolling|^Change your goals|^Log 1 hour", x)]
     text = " ".join(parts).strip().replace(", so there is no monthly reminder", "")
     return text if not text or text.endswith(".") else text + "."
 
