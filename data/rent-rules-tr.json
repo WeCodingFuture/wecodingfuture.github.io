@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-03",
   "source": "TÜİK",
   "rates": [
     { "month": "2019-01", "cpi12mAvg": 16.33, "publishedAt": "2019-01-03" },
@@ -97,7 +97,8 @@
     { "month": "2026-08", "cpi12mAvg": 31.9, "publishedAt": "2026-08-03" },
     { "month": "2026-09", "cpi12mAvg": 31.79, "publishedAt": "2026-09-03" },
     { "month": "2026-10", "cpi12mAvg": 31.49, "publishedAt": "2026-10-05" },
-    { "month": "2026-11", "cpi12mAvg": 31.23, "publishedAt": "2026-11-03" }
+    { "month": "2026-11", "cpi12mAvg": 31.23, "publishedAt": "2026-11-03" },
+    { "month": "2026-12", "cpi12mAvg": 31.13, "publishedAt": "2026-12-03" }
   ],
   "rules": [
     {
