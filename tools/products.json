@@ -28,24 +28,50 @@
       }
     },
     {
-      "status": "wip",
-      "id": "elektrik-limiti",
-      "title": {
+      "status": "live",
+      "slug": "elektrik-limiti",
+      "icon": "/assets/img/elektrik-limiti-icon.png",
+      "appStoreId": "6839972006",
+      "name": {
         "tr": "Elektrik Limiti",
         "en": "Electricity Limit"
       },
       "text": {
-        "tr": "Yıllık elektrik limitinin ne kadarı doldu, bu hızla hangi ay aşarsın, yüksek tarife hangi gün başlar. iPhone uygulaması geliştiriliyor; web hesaplayıcı şimdiden ücretsiz.",
-        "en": "How much of your yearly electricity limit is used, when you'd pass it at this pace and when the higher tariff would start. iPhone app in development; the web calculator is free now."
+        "tr": "Yıllık elektrik limitinin ne kadarı doldu, bu hızla hangi ay aşarsın, yüksek tarife hangi gün başlar. Web hesaplayıcı da ücretsiz.",
+        "en": "How much of your yearly electricity limit is used, when you'd pass it at this pace and when the higher tariff would start. The web calculator is free too."
+      },
+      "tags": {
+        "tr": [
+          "iPhone",
+          "Türkçe · English",
+          "Hesap yok"
+        ],
+        "en": [
+          "iPhone",
+          "Türkçe · English",
+          "No account"
+        ]
+      }
+    },
+    {
+      "status": "wip",
+      "id": "clinical-hours-log",
+      "title": {
+        "tr": "Klinik Saat Defteri",
+        "en": "Clinical Hours Log"
+      },
+      "text": {
+        "tr": "ABD'de lisans öncesi terapistler için süpervizyon saati kaydı ve tahmini bitiş tarihi.",
+        "en": "Supervised hours and an estimated finish date for pre-licensed counselors in the US."
       },
       "link": {
         "href": {
-          "tr": "/elektrik-limiti/",
-          "en": "/elektrik-limiti/#en"
+          "tr": "/clinical-hours-log/#tr",
+          "en": "/clinical-hours-log/"
         },
         "label": {
-          "tr": "Ücretsiz hesapla",
-          "en": "Free calculator"
+          "tr": "Tanıtım",
+          "en": "Overview"
         }
       }
     },
