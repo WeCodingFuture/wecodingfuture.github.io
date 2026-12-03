@@ -1,0 +1,14 @@
+.trail{font-size:13px;color:var(--dim);margin:0 0 16px}.trail a{color:var(--muted)}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc th,.doc td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+.doc th{font-weight:500;color:var(--fg)}.doc td{color:var(--muted);width:42%}
+.doc th a,.doc-section p a:not(.btn),.sources a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.sub{display:block;padding-left:18px;color:var(--muted)}
+.doc-section h2.first{margin-top:0}.doc-section h3{margin:20px 0 4px;font-size:16px}
+.small{font-size:13px}
+.calc{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:16px 0}
+.calc label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:14px;color:var(--muted)}
+.calc input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--fg);font:16px var(--mono)}
+.calc input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.calc output{grid-column:1/-1;font-family:var(--display);font-size:22px;line-height:1.35;color:var(--accent)}
+.doc-section>h2:first-child{margin-top:0}

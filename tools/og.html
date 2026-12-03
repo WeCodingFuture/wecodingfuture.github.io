@@ -24,7 +24,8 @@ const LOGO = '<svg width="44" height="44" viewBox="0 0 30 30"><rect x="1" y="1" 
 const V = {
   tr: {eyebrow: '// bağımsız iPhone stüdyosu', body: '<h1>Geleceği kodluyoruz.<br><span>Her seferinde tek bir uygulama.</span></h1>'},
   en: {eyebrow: '// independent iPhone studio', body: '<h1>Coding the future.<br><span>One app at a time.</span></h1>'},
-  kiradefteri: {eyebrow: '● YAYINDA · App Store', body: '<div class="app"><img src="/assets/img/kiradefteri-icon.png" alt=""><div><h1>Kira Defteri</h1><p>TBK 344\'e göre kira artış üst sınırı hesaplama ve kira takibi.</p></div></div>'}
+  kiradefteri: {eyebrow: '● YAYINDA · App Store', body: '<div class="app"><img src="/assets/img/kiradefteri-icon.png" alt=""><div><h1>Kira Defteri</h1><p>TBK 344\'e göre kira artış üst sınırı hesaplama ve kira takibi.</p></div></div>'},
+  clinical: {eyebrow: '// supervised hours', body: '<div class="app"><img src="/assets/img/clinical-hours-log-icon.png" alt=""><div><h1>Clinical Hours Log</h1><p>Hours by license, a finish date calculator and a free log template.</p></div></div>'}
 };
 const v = V[new URLSearchParams(location.search).get('v') || 'tr'];
 document.getElementById('og').innerHTML =

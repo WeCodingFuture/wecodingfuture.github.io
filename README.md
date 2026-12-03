@@ -18,3 +18,6 @@ Published to the GitHub repo `wecodingfuture/wecodingfuture.github.io` (branch `
   Must stay identical in schema to `apps/rent-increase-tracker/Resources/rent-rules-tr.json`; bump `updatedAt`.
 - Custom domain `wecodefuture.net` is live (CNAME file, HTTPS enforced, domain verified on the account) since 2026-11-23.
   Email stays on the DirectAdmin host (`mail.wecodefuture.net`); never change MX / mail / SPF when editing web records.
+- Clinical Hours Log guides, calculator, template, `sitemap.xml`, `robots.txt`: `python3 tools/guides.py`. Numbers come from the app's preset
+  files. Run it after presets change, after adding any page (sitemap) and on launch day (it switches to App Store buttons when
+  `tools/products.json` says live with App ID 6842353155).
