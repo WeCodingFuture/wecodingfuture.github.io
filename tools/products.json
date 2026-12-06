@@ -54,9 +54,11 @@
       }
     },
     {
-      "status": "wip",
-      "id": "clinical-hours-log",
-      "title": {
+      "status": "live",
+      "slug": "clinical-hours-log",
+      "icon": "/assets/img/clinical-hours-log-icon.png",
+      "appStoreId": "6842353155",
+      "name": {
         "tr": "Klinik Saat Defteri",
         "en": "Clinical Hours Log"
       },
@@ -64,15 +66,17 @@
         "tr": "ABD'de lisans öncesi terapistler için süpervizyon saati kaydı ve tahmini bitiş tarihi.",
         "en": "Supervised hours and an estimated finish date for pre-licensed counselors in the US."
       },
-      "link": {
-        "href": {
-          "tr": "/clinical-hours-log/#tr",
-          "en": "/clinical-hours-log/"
-        },
-        "label": {
-          "tr": "Tanıtım",
-          "en": "Overview"
-        }
+      "tags": {
+        "tr": [
+          "iPhone",
+          "Türkçe · English",
+          "Hesap yok"
+        ],
+        "en": [
+          "iPhone",
+          "Türkçe · English",
+          "No account"
+        ]
       }
     },
     {
