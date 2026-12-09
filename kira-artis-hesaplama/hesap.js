@@ -4,7 +4,7 @@
   "use strict";
   var MONTHS = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
   // Optional: App Store Connect provider token (pt). Empty = links carry only ct and mt.
-  var PROVIDER_TOKEN = "";
+  var PROVIDER_TOKEN = "129851323";
 
   function monthLabel(ym) { var p = ym.split("-"); return MONTHS[Number(p[1]) - 1] + " " + p[0]; }
   function dateLabel(iso) { var p = iso.split("-"); return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1] + " " + p[0]; }
