@@ -25,6 +25,14 @@
           "Türkçe · English",
           "Rates updated monthly"
         ]
+      },
+      "extraLinks": {
+        "tr": [
+          {
+            "href": "/kira-artis-hesaplama/",
+            "label": "Kira artış hesaplama"
+          }
+        ]
       }
     },
     {

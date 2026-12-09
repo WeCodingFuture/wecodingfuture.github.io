@@ -25,6 +25,7 @@ def live_card(p, i, lang):
     t = UI[lang]
     slug = p["slug"]
     tags = "".join(f"<span>{escape(x)}</span>" for x in p["tags"][lang])
+    extra = "".join(f'<a href="{escape(l["href"])}">{escape(l["label"])}</a>' for l in p.get("extraLinks", {}).get(lang, []))
     return f"""<article class="product" id="{escape(slug)}">
 <span class="idx">{i:02d}</span>
 <img class="product-icon" src="{escape(p['icon'])}" width="96" height="96" alt="">
@@ -35,7 +36,7 @@ def live_card(p, i, lang):
 </div>
 <div class="product-cta">
 <a class="btn btn-light" href="https://apps.apple.com/app/id{escape(p['appStoreId'])}">{t['download']}</a>
-<div class="product-links"><a href="{t['path'].format(slug=slug)}">{t['overview']}</a><a href="/{slug}/support/{t['anchor']}">{t['support']}</a><a href="/{slug}/privacy/{t['anchor']}">{t['privacy']}</a></div>
+<div class="product-links"><a href="{t['path'].format(slug=slug)}">{t['overview']}</a><a href="/{slug}/support/{t['anchor']}">{t['support']}</a><a href="/{slug}/privacy/{t['anchor']}">{t['privacy']}</a>{extra}</div>
 </div>
 </article>"""
 

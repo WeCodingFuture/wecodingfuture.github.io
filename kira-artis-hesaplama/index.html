@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kira artış oranı hesaplama 2026: yasal üst sınır ve yeni kira · Kira Defteri</title>
+<meta name="description" content="Kira artış oranı hesaplama: yenileme ayını ve mevcut kirayı girin, TBK m.344'e göre TÜFE 12 aylık ortalama üst sınırını ve yeni kirayı ücretsiz görün. Oranlar her ay güncellenir.">
+<meta name="theme-color" content="#0A0E13">
+<meta name="apple-itunes-app" content="app-id=6838456455">
+<link rel="canonical" href="https://wecodefuture.net/kira-artis-hesaplama/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wecodefuture.net/kira-artis-hesaplama/">
+<meta property="og:title" content="Kira artış oranı hesaplama 2026: yasal üst sınır ve yeni kira">
+<meta property="og:description" content="Mevcut kiranı gir, yenileme ayının yasal artış üst sınırını ve yeni kirayı gör. Ücretsiz, veri tarayıcında kalır.">
+<meta property="og:image" content="https://wecodefuture.net/assets/img/og-kiradefteri.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=4">
+<style>
+/* Page-only styles; everything else comes from /style.css. */
+.calc{display:grid;gap:16px;margin-top:20px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:600;color:var(--fg)}
+.field .hint{font-size:13px;color:var(--dim)}
+.field input,.field select{font:16px/1.4 var(--sans);color:var(--fg);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;width:100%}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.result{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.result[hidden]{display:none}
+.result p{margin:6px 0}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:12px 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;text-align:right;font-family:var(--mono);color:var(--fg)}
+.big{font-family:var(--display);font-size:clamp(34px,8vw,52px);font-weight:800;color:var(--accent);line-height:1.1}
+span.big{font-size:clamp(26px,6vw,36px)}
+.callout{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line-2)}
+.callout p{margin:4px 0}
+.error{color:var(--warn)!important}
+.tablewrap{overflow-x:auto}
+table.rule{width:100%;border-collapse:collapse;font-size:15px;color:var(--muted)}
+table.rule th,table.rule td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+table.rule th{color:var(--fg);font-weight:600}
+table.rule tbody tr:first-child td{color:var(--fg);font-weight:600}
+.doc-section h3{margin:20px 0 4px;font-size:17px;color:var(--fg)}
+.trail{font-size:13px;color:var(--dim);margin:0 0 12px}
+.trail a{color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kira artış oranı nasıl belirlenir?", "acceptedAnswer": {"@type": "Answer", "text": "Yenilenen kira dönemlerinde kira artışı, Türk Borçlar Kanunu m.344'e göre TÜİK'in açıkladığı TÜFE (tüketici fiyat endeksi) 12 aylık ortalamalara göre değişim oranını geçemez. Bu sayfadaki hesaplayıcı, yenileme ayına ait bu oranı kullanır."}}, {"@type": "Question", "name": "Hangi ayın oranı kullanılır?", "acceptedAnswer": {"@type": "Answer", "text": "Kira sözleşmesinin yenilendiği ayda TÜİK'in o ay açıkladığı 12 aylık TÜFE ortalaması esas alınır. Örneğin sözleşmesi Aralık'ta yenilenen kira için Aralık ayı oranına bakılır. Oranlar her ayın başında (genellikle 3'ünde) açıklanır; açıklandıktan kısa süre sonra bu sayfadaki tablo da güncellenir."}}, {"@type": "Question", "name": "Kira artışında %25 sınırı hâlâ geçerli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Konutlar için getirilen geçici %25 sınırı 1 Temmuz 2024 tarihinde sona erdi. Bu sayfa bu tarihten sonraki yenilemeleri hesaplar; daha eski dönemler için farklı kurallar geçerlidir."}}, {"@type": "Question", "name": "Ev sahibi bu oranın üstünde artış isteyebilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Taraflar kira artışı konusunda anlaşabilir, ancak yenilenen dönemler için yapılan artış anlaşması yasal üst sınırı aşamaz; aşan kısım geçersiz sayılır. Somut bir uyuşmazlıkta bir avukata danışmanız önerilir."}}, {"@type": "Question", "name": "İşyeri kiralarında da aynı oran mı uygulanır?", "acceptedAnswer": {"@type": "Answer", "text": "TBK m.344'teki TÜFE kuralı konut ve çatılı işyeri kiralarında aynı biçimde uygulanır. Sözleşmenizde farklı hükümler veya özel bir durum varsa sonuç değişebilir."}}, {"@type": "Question", "name": "Beş yıldan uzun süredir devam eden kiralarda ne olur?", "acceptedAnswer": {"@type": "Answer", "text": "Beş yıldan uzun süreli veya beş yıl sonunda yenilenen sözleşmelerde, beş yılın sonundaki yeni kira yılı için kira bedelinin hâkim tarafından belirlenmesi istenebilir (TBK m.344/3). Bu hesaplayıcı mahkeme kararı hesaplamaz."}}, {"@type": "Question", "name": "Hesaplama sonucu bağlayıcı mı?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Sonuç bilgi amaçlıdır, hukuki tavsiye değildir. Sözleşme hükümleriniz ve güncel mevzuat için bir avukata danışın."}}, {"@type": "Question", "name": "Girdiğim kira tutarı bir yere kaydediliyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Hesap tarayıcınızda yapılır; tutar sunucuya gönderilmez ve saklanmaz. Sayfada çerez veya analitik yoktur."}}]}, {"@type": "SoftwareApplication", "name": "Kira Defteri", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "description": "Kira artış üst sınırını TBK m.344'e göre hesaplayan; kira sözleşmesi, ödeme ve dekontları tek yerde tutan iPhone uygulaması.", "url": "https://wecodefuture.net/kiradefteri/", "downloadUrl": "https://apps.apple.com/app/id6838456455", "inLanguage": ["tr", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "author": {"@type": "Organization", "name": "We Code Future", "url": "https://wecodefuture.net/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "We Code Future", "item": "https://wecodefuture.net/"}, {"@type": "ListItem", "position": 2, "name": "Kira artış hesaplama", "item": "https://wecodefuture.net/kira-artis-hesaplama/"}]}]}</script>
+</head>
+<body>
+<header class="wrap site-header">
+<a class="brand" href="/">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="none" stroke="#7CF2C4" stroke-width="2"/><path d="M10 10l-4 5 4 5M20 10l4 5-4 5" stroke="#7CF2C4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="15" r="2" fill="#7CF2C4"/></svg>
+we code future</a>
+<nav class="nav" aria-label="Sayfalar">
+<a href="/kiradefteri/">/kira-defteri</a>
+<a href="/">/ana-sayfa</a>
+</nav>
+</header>
+
+<main class="doc">
+<p class="trail mono"><a href="/kiradefteri/">Kira Defteri</a> / kira artış hesaplama</p>
+
+<section class="doc-section" id="hesapla" lang="tr">
+<h1>Kira artış oranı hesaplama 2026</h1>
+<p>Sözleşmenizin yenileneceği ayı ve mevcut kiranızı girin; TÜFE 12 aylık ortalamasına göre yasal artış üst sınırını ve yeni kira tutarını görün. Oranlar TÜİK verisinden alınır ve her ay güncellenir (son güncelleme: <strong id="updated">…</strong>).</p>
+<p class="muted">Bilgi amaçlıdır, hukuki tavsiye değildir. Girdiğiniz tutar yalnızca tarayıcınızda hesaplanır; sunucuya gönderilmez, çerez ve analitik yoktur.</p>
+
+<form class="calc" id="calc" novalidate>
+<div class="row2">
+<div class="field">
+<label for="month">Sözleşme yenileme ayı</label>
+<select id="month" name="month"><option>Yükleniyor…</option></select>
+</div>
+<div class="field">
+<label for="rent">Mevcut aylık kira (₺)</label>
+<input id="rent" name="rent" type="text" inputmode="decimal" autocomplete="off" placeholder="ör. 20.000">
+</div>
+</div>
+</form>
+<div class="result" id="out" aria-live="polite" hidden></div>
+<noscript><p class="error">Hesaplayıcı için JavaScript gerekir. Güncel oran Kira Defteri uygulamasında da görünür.</p></noscript>
+
+<div class="doc-actions"><a class="btn btn-light" data-ct="web-kira-hesaplama" href="https://apps.apple.com/app/id6838456455?ct=web-kira-hesaplama&amp;mt=8">Kira Defteri'ni App Store'dan indir</a><a href="/kiradefteri/">Uygulama hakkında</a></div>
+</section>
+
+<section class="doc-section" lang="tr">
+<h2>Kira artış oranları tablosu (son 24 ay)</h2>
+<p><span id="current-month">…</span> ayında yenilenen sözleşmeler için üst sınır oranı <strong id="current-rate">…</strong>. Tablodaki en son kayıt: <span id="latest">…</span>.</p>
+<div class="tablewrap"><table class="rule"><thead><tr><th>Yenileme ayı</th><th>TÜFE 12 aylık ort. değişim</th><th>TÜİK açıklama tarihi</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">Kaynak: TÜİK Tüketici Fiyat Endeksi; oran, yenileme ayında açıklanan 12 aylık ortalamalara göre değişimdir.</p>
+
+<h2>Kira artış sınırı nasıl hesaplanır?</h2>
+<p>Türk Borçlar Kanunu m.344'e göre yenilenen kira dönemlerinde kira bedeli, bir önceki kira yılında TÜFE'deki on iki aylık ortalamalara göre değişim oranını geçemez. Hesap basittir: <strong>yeni kira = mevcut kira × (1 + oran ÷ 100)</strong>. Oran, sözleşmenin yenilendiği ayda TÜİK'in açıkladığı değerdir.</p>
+<p>Kaynaklar: <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">6098 sayılı Türk Borçlar Kanunu (mevzuat.gov.tr)</a> · <a href="https://www.tuik.gov.tr/" rel="noopener">TÜİK</a>.</p>
+<p class="muted">Bu sayfa bilgi amaçlıdır, hukuki tavsiye değildir. Sözleşme hükümleriniz, beş yıl kuralı veya yabancı para gibi özel durumlar sonucu değiştirebilir; bir avukata danışın.</p>
+</section>
+
+<section class="doc-section" lang="tr">
+<h2>Sık sorulan sorular</h2>
+<h3>Kira artış oranı nasıl belirlenir?</h3>
+<p>Yenilenen kira dönemlerinde kira artışı, Türk Borçlar Kanunu m.344'e göre TÜİK'in açıkladığı TÜFE (tüketici fiyat endeksi) 12 aylık ortalamalara göre değişim oranını geçemez. Bu sayfadaki hesaplayıcı, yenileme ayına ait bu oranı kullanır.</p>
+<h3>Hangi ayın oranı kullanılır?</h3>
+<p>Kira sözleşmesinin yenilendiği ayda TÜİK'in o ay açıkladığı 12 aylık TÜFE ortalaması esas alınır. Örneğin sözleşmesi Aralık'ta yenilenen kira için Aralık ayı oranına bakılır. Oranlar her ayın başında (genellikle 3'ünde) açıklanır; açıklandıktan kısa süre sonra bu sayfadaki tablo da güncellenir.</p>
+<h3>Kira artışında %25 sınırı hâlâ geçerli mi?</h3>
+<p>Hayır. Konutlar için getirilen geçici %25 sınırı 1 Temmuz 2024 tarihinde sona erdi. Bu sayfa bu tarihten sonraki yenilemeleri hesaplar; daha eski dönemler için farklı kurallar geçerlidir.</p>
+<h3>Ev sahibi bu oranın üstünde artış isteyebilir mi?</h3>
+<p>Taraflar kira artışı konusunda anlaşabilir, ancak yenilenen dönemler için yapılan artış anlaşması yasal üst sınırı aşamaz; aşan kısım geçersiz sayılır. Somut bir uyuşmazlıkta bir avukata danışmanız önerilir.</p>
+<h3>İşyeri kiralarında da aynı oran mı uygulanır?</h3>
+<p>TBK m.344'teki TÜFE kuralı konut ve çatılı işyeri kiralarında aynı biçimde uygulanır. Sözleşmenizde farklı hükümler veya özel bir durum varsa sonuç değişebilir.</p>
+<h3>Beş yıldan uzun süredir devam eden kiralarda ne olur?</h3>
+<p>Beş yıldan uzun süreli veya beş yıl sonunda yenilenen sözleşmelerde, beş yılın sonundaki yeni kira yılı için kira bedelinin hâkim tarafından belirlenmesi istenebilir (TBK m.344/3). Bu hesaplayıcı mahkeme kararı hesaplamaz.</p>
+<h3>Hesaplama sonucu bağlayıcı mı?</h3>
+<p>Hayır. Sonuç bilgi amaçlıdır, hukuki tavsiye değildir. Sözleşme hükümleriniz ve güncel mevzuat için bir avukata danışın.</p>
+<h3>Girdiğim kira tutarı bir yere kaydediliyor mu?</h3>
+<p>Hayır. Hesap tarayıcınızda yapılır; tutar sunucuya gönderilmez ve saklanmaz. Sayfada çerez veya analitik yoktur.</p>
+</section>
+
+<section class="doc-section" lang="tr">
+<h2>Sözleşmeleri ve ödemeleri tek yerde tutun</h2>
+<p>Kira Defteri, her ay güncellenen oranla artış üst sınırını hesaplar, ev sahibi ve kiracı için hazır artış mesajı üretir, ödemeleri ve dekontları tek defterde tutar ve yenileme öncesi hatırlatır. Hesap yok, reklam yok; verileriniz yalnızca cihazınızda.</p>
+<div class="doc-actions"><a class="btn btn-light" data-ct="web-kira-hesaplama-alt" href="https://apps.apple.com/app/id6838456455?ct=web-kira-hesaplama-alt&amp;mt=8">App Store'dan indir</a><a href="/kiradefteri/support/#tr">Destek</a><a href="/kiradefteri/privacy/#tr">Gizlilik Politikası</a></div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<span>We Code Future, Cumhur Çetinkaya'nın bağımsız geliştirici olarak kullandığı stüdyo adıdır. / We Code Future is the studio name of independent developer Cumhur Çetinkaya. © 2026</span>
+<a class="mono" href="mailto:destek@wecodefuture.net">destek@wecodefuture.net</a>
+</div>
+</footer>
+<script src="/kira-artis-hesaplama/hesap.js?v=1" defer></script>
+</body></html>
