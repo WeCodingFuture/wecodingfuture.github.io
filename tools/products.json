@@ -91,12 +91,22 @@
       "status": "wip",
       "id": "oyunlar",
       "title": {
-        "tr": "İlk oyun",
-        "en": "First game"
+        "tr": "Medya Patronu",
+        "en": "Media Boss"
       },
       "text": {
-        "tr": "Kısa molalar için, adil ve eğlenceli.",
-        "en": "For short breaks, fair and fun."
+        "tr": "Kasaba gazetesinden radyoya, oradan televizyona: manşeti sen seç, zarfı sen geri çevir. İlk oyunumuz.",
+        "en": "From a small-town paper to radio and television: you pick the headline, you turn down the envelope. Our first game."
+      },
+      "link": {
+        "href": {
+          "tr": "/medya-patronu/#tr",
+          "en": "/medya-patronu/#en"
+        },
+        "label": {
+          "tr": "Tanıtım",
+          "en": "About"
+        }
       }
     }
   ]
