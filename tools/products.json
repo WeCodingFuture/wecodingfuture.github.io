@@ -45,8 +45,8 @@
         "en": "Electricity Limit"
       },
       "text": {
-        "tr": "Yıllık elektrik limitinin ne kadarı doldu, bu hızla hangi ay aşarsın, yüksek tarife hangi gün başlar. Web hesaplayıcı da ücretsiz.",
-        "en": "How much of your yearly electricity limit is used, when you'd pass it at this pace and when the higher tariff would start. The web calculator is free too."
+        "tr": "2027 limiti 3.000 kWh ve 2026 tüketimin de sayılıyor. Ne kadarı doldu, hangi ay aşarsın, yüksek tarife hangi gün başlar? Web hesaplayıcı da ücretsiz.",
+        "en": "Türkiye's 2027 limit is 3,000 kWh, and 2026 use counts. See what is used, when you'd pass it and when the higher tariff would start."
       },
       "tags": {
         "tr": [
@@ -59,6 +59,10 @@
           "Türkçe · English",
           "No account"
         ]
+      },
+      "path": {
+        "tr": "/elektrik-limiti/",
+        "en": "/elektrik-limiti/en/"
       }
     },
     {

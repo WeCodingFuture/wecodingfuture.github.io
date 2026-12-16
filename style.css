@@ -99,7 +99,7 @@ img,svg{display:block;max-width:100%}
 .doc-section h2{margin:32px 0 8px;font-family:var(--display);font-size:20px;line-height:1.3}
 .doc-section p,.doc-section li{color:var(--muted)}
 .doc-section strong{color:var(--fg)}
-.doc-section p a,.doc-section li a{color:var(--accent)}
+.doc-section p a:not(.btn),.doc-section li a:not(.btn){color:var(--accent)}
 .doc-section ul{padding-left:20px}
 .doc-section li{margin:6px 0}
 .muted{color:var(--dim)!important;font-size:14px}

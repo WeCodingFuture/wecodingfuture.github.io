@@ -100,6 +100,31 @@ r = EL.calculate({ year: 2027, usedKwh: 600, throughMonth: 2 });
 eq("no forecast status", r.status, "noForecast");
 eq("no forecast budget", r.monthlyBudget, 240);
 
+// 2026 use counts for the 2027 limit (EPDK FAQ 7 examples).
+r = EL.calculate({ year: 2026, usedKwh: 3100, throughMonth: 10, monthlyKwh: 300 });
+eq("carry Oct month", r.carry.month, { year: 2026, month: 10 });
+eq("carry Oct -> 1 Jan 2027", r.carry.tariff, { year: 2027, month: 1, day: 1 });
+eq("carry Oct still under 4,000", r.status, "under");
+r = EL.calculate({ year: 2026, usedKwh: 2800, throughMonth: 11, monthlyKwh: 250 });
+eq("carry Dec projected", r.carry.projected, true);
+eq("carry Dec -> 1 Mar 2027", r.carry.tariff, { year: 2027, month: 3, day: 1 });
+r = EL.calculate({ year: 2026, usedKwh: 3600, throughMonth: 11, monthlyKwh: 330 });
+eq("carry Sep or earlier -> 1 Jan", r.carry.tariff, { year: 2027, month: 1, day: 1 });
+eq("carry clamped", EL.calculate({ year: 2026, usedKwh: 3800, throughMonth: 11, monthlyKwh: 330 }).carry.startsWithLimitYear, true);
+eq("carry none under 3,000", EL.calculate({ year: 2026, usedKwh: 2500, throughMonth: 11, monthlyKwh: 220 }).carry, null);
+eq("no carry from 2027 (2028 limit unknown)", EL.calculate({ year: 2027, usedKwh: 3500, throughMonth: 11, monthlyKwh: 300 }).carry, null);
+// 4,000 passed in December but 3,000 in September: the 2027 limit brings the date forward.
+eq("earlier date wins", EL.calculate({ year: 2026, usedKwh: 4080, throughMonth: 12, monthlyKwh: 340 }).tariff, { year: 2027, month: 1, day: 1 });
+
+// Monthly tier (8 kWh/day average) and appliance maths.
+if (typeof require === "function") {
+  var AR = require("../elektrik-limiti/araclar.js");
+  eq("tier 30 days", AR.kademe(300, 30), { sinir: 240, dusuk: 240, yuksek: 60, tutar: 240 * 2.918965 + 60 * 4.320708 });
+  eq("tier under", AR.kademe(200, 31).yuksek, 0);
+  eq("tier bad input", AR.kademe(-1, 30), null);
+  eq("appliance", AR.cihaz(1000, 8, 30), { kwh: 240, pay: 8 });
+}
+
 // Input errors.
 eq("error month for used", EL.calculate({ year: 2027, usedKwh: 10, throughMonth: 0 }).error, "monthForUsed");
 eq("error used", EL.calculate({ year: 2027, usedKwh: NaN, throughMonth: 1 }).error, "used");

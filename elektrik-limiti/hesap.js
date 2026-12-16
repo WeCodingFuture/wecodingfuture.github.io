@@ -5,12 +5,16 @@
    - 2027 limit 3,000 kWh/yr: EPDK decision 15005, Resmi Gazete 31.10.2026 no. 33416
    - Start date: SKTT Communique art. 8(3), Resmi Gazete 20.01.2018 no. 30307 — the high tariff applies from the
      first day of the third calendar month after the calendar month in which the limit is reached; for consumers
-     who were in this group before, it applies immediately. */
+     who were in this group before, it applies immediately.
+   - A year's limit also looks at the previous calendar year: EPDK SKTT FAQ no. 7 ("2026 use first over 3,000 kWh with the
+     October 2026 bill -> 1/1/2027; December 2026 -> 1/3/2027"). */
 (function (root) {
   "use strict";
 
   var LIMITS = { 2026: 4000, 2027: 3000 }; // residential (mesken), kWh per calendar year
   var DELAY_MONTHS = 3;
+
+  function before(a, b) { return a.year !== b.year ? a.year < b.year : a.month < b.month; }
 
   // First day of the third calendar month after (year, month). month is 1-12.
   function tariffStart(year, month) {
@@ -38,8 +42,31 @@
               monthlyKwh (optional, >0 for a forecast), priorHigh: "no" | "yes" | "unknown" }
      Assumption (shown on the page): every remaining month uses monthlyKwh. */
   function calculate(input) {
+    var r = evaluate(input, LIMITS[input.year]);
+    if (r.error) return r;
+    r.carry = null;
+    var next = input.year + 1;
+    if (!LIMITS[next]) return r;
+    // The same year's use against next year's limit.
+    var c = evaluate(input, LIMITS[next]);
+    if (!c.tariff) return r;
+    var newYear = { year: next, month: 1, day: 1 };
+    var clamped = before(c.tariff, newYear);
+    r.carry = {
+      limitYear: next,
+      limit: LIMITS[next],
+      month: c.crossMonth,
+      projected: c.status === "willExceed",
+      isLatest: c.tariffIsLatest,
+      tariff: clamped ? newYear : c.tariff,
+      startsWithLimitYear: clamped // three months were already over on 1 January; EPDK gives no example for this
+    };
+    if (r.tariff && before(r.carry.tariff, r.tariff)) r.tariff = r.carry.tariff;
+    return r;
+  }
+
+  function evaluate(input, limit) {
     var year = input.year;
-    var limit = LIMITS[year];
     if (!limit) return { error: "noLimit" };
     var used = input.usedKwh;
     var through = input.throughMonth;
