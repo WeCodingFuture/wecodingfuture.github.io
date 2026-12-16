@@ -85,6 +85,10 @@
           "Türkçe · English",
           "No account"
         ]
+      },
+      "path": {
+        "tr": "/clinical-hours-log/tr/",
+        "en": "/clinical-hours-log/"
       }
     },
     {

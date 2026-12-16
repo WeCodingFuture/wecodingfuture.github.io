@@ -41,6 +41,26 @@ GROUPS = [("United States", [k for k in PAGES if k.startswith(("ca-bbs", "tx-", 
           ("Canada", [k for k in PAGES if k.startswith("ca-on")]),
           ("United Kingdom and Australia", ["gb-bacp-accredited-r1", "au-pacfa-clinical"])]
 
+# One search description per page (no shared template text).
+DESCS = {
+    "ca-bbs-amft": "AMFT in California? See how the 3,000 hours split: at least 1,750 direct, the 500 with couples, families and children, and the 104 supervised weeks. BBS source linked.",
+    "ca-bbs-apcc": "What counts toward the 3,000 APCC hours in California: 1,750 direct counseling, the limit on non-clinical work and 104 supervised weeks, from the BBS.",
+    "ca-bbs-asw": "ASW to LCSW in California: 3,000 hours, at least 2,000 clinical, and the part that must be psychotherapy. Weekly limits and the BBS chart in one place.",
+    "tx-bhec-lpc-associate": "Texas LPC Associates need 3,000 supervised hours, 1,500 of them direct, over at least 18 months. Monthly supervision and the BHEC source explained.",
+    "us-ny-lmhc": "Working on a limited permit in New York? How the 3,000 LMHC hours break down, why 1,500 must be direct contact, and when you could finish.",
+    "us-fl-rmhci": "Registered mental health counselor interns in Florida: 1,500 hours of face-to-face psychotherapy and 100 hours of supervision, with the official source.",
+    "us-pa-lpc": "Pennsylvania LPC supervised experience: 3,000 hours, half of them direct. See the table, then estimate your finish date from your weekly pace.",
+    "us-il-lcpc": "From LPC to LCPC in Illinois: 3,360 supervised hours, 1,680 of them direct service to clients. What counts, how long it takes and where the rule is published.",
+    "us-nc-lcmhca": "LCMHCA in North Carolina: 3,000 hours with at least 2,000 direct counseling. Supervision rules and a calculator for your own finish date.",
+    "us-wa-lmhca": "Washington associates need 3,000 hours, 1,200 of them direct counseling. See what else counts and work out your finish date.",
+    "us-cacrep-2024-practicum": "Counseling practicum under the 2024 standards: 100 clock hours, 40 with clients. What students log each week and how to plan the term.",
+    "us-cacrep-2024-internship": "Counseling internship: 600 clock hours, 240 direct. See how many hours a week that means for your semester plan.",
+    "ca-on-crpo-rp": "RP (Qualifying) in Ontario: 450 direct client contact hours and 100 hours of clinical supervision. What to record for CRPO.",
+    "ca-on-crpo-independent": "Independent practice for Ontario RPs: 1,000 direct client contact hours and 150 hours of clinical supervision, with the CRPO source.",
+    "gb-bacp-accredited-r1": "Applying for BACP accreditation through Route 1? How the 450 supervised practice hours work and when you could reach them.",
+    "au-pacfa-clinical": "PACFA Clinical registration: 750 client contact hours and 75 hours of supervision. See the table and plan your finish date.",
+}
+
 
 def num(x):
     return f"{x:,.0f}" if float(x).is_integer() else f"{x:g}"
@@ -81,7 +101,7 @@ BUILT = []
 def write(slug, title, desc, body, crumb, faq=None, script=""):
     url = f"{BASE}/clinical-hours-log/{slug}/"
     crumbs = [("Clinical Hours Log", f"{BASE}/clinical-hours-log/")]
-    if slug not in ("hours", "calculator", "template"):
+    if slug not in ("hours", "calculator", "template", "supervision-hours-tracker"):
         crumbs.append(("Hours by license", f"{BASE}/clinical-hours-log/hours/"))
     crumbs.append((crumb, url))
     graph = [{"@type": "BreadcrumbList", "itemListElement": [
@@ -112,7 +132,7 @@ def write(slug, title, desc, body, crumb, faq=None, script=""):
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=4">
-<link rel="stylesheet" href="/clinical-hours-log/guides.css?v=1">
+<link rel="stylesheet" href="/clinical-hours-log/guides.css?v=2">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -229,9 +249,53 @@ def guide(p):
 </section>
 <section class="doc-section"><h2>When could you finish?</h2>{calculator(total, p.get('minMonths') or 0, p.get('minSupervisedWeeks') or 0)}</section>
 {cta('guide-' + slug[:20], 'Clinical Hours Log tracks these categories, shows an estimated finish date and gives you a PDF your supervisor signs on screen. No account and no client data.')}"""
-    need = f"{num(total)} hours" + (f", {num(direct['minHours'])} direct" if direct and direct["minHours"] and direct["minHours"] != total else "")
-    desc = f"{name}: {need}. Breakdown, time limits and a finish date calculator, with the official source."
-    write(slug, title, desc, body, name, faq, CALC_JS)
+    write(slug, title, DESCS[p["id"]], body + related(p["id"]), name, faq, CALC_JS)
+
+
+def related(preset_id):
+    """Links to the guides of the same group, so every page is reachable from its neighbours."""
+    ids = next(ids for _, ids in GROUPS if preset_id in ids)
+    links = [(f"/clinical-hours-log/{PAGES[i][0]}/", PAGES[i][1]) for i in ids if i != preset_id]
+    if preset_id.startswith("ca-bbs"):
+        links.insert(0, ("/clinical-hours-log/bbs-weekly-log/", "How to fill in a BBS weekly log"))
+    links += [("/clinical-hours-log/supervision-hours-tracker/", "Supervision hours tracker"), ("/clinical-hours-log/template/", "Free log template")]
+    return '<section class="doc-section"><h2>Related guides</h2><ul>' + "".join(f'<li><a href="{u}">{e(n)}</a></li>' for u, n in links) + "</ul></section>"
+
+
+def weekly_log(by_id):
+    """BBS weekly log: columns and limits come from the verified California presets."""
+    body = '''<section class="doc-section"><h1>BBS weekly log: what goes in each column</h1>
+<p>California associates write their supervised hours on the BBS weekly log. This page shows which hours belong in which column for AMFT, APCC and ASW. The official form is on the BBS website; this is a plain-language guide to it.</p>
+<ol><li>Use a separate log for each supervisor and for each work setting. One form has room for ten weeks, one per "Week of" space.</li><li>Put direct work in A and non-clinical work in B. Supervision is part of B.</li><li>Add A and B. That is C, your total for the week. Leave out A1, B1 and B2: they are already inside A and B.</li><li>Have your supervisor sign for each week.</li><li>Keep the logs. Do not send them to the BBS unless it asks for them.</li></ol></section>'''
+    for i in ("ca-bbs-amft", "ca-bbs-apcc", "ca-bbs-asw"):
+        p = by_id[i]
+        rows = "".join(f'<tr><th scope="row">{e(c["name"])}</th><td>{e(c["boardLogColumn"])}</td></tr>' for c in p["categories"] if c.get("boardLogColumn"))
+        form = next((c["sourceURL"] for c in p["categories"] if "log" in c["sourceURL"]), p["sourceURL"])
+        body += f'<section class="doc-section"><h2 class="first">{e(PAGES[i][1])}</h2><table><tbody>{rows}</tbody></table><p class="small"><a href="{e(form)}" rel="nofollow">Official form: {e(source_name(form))}</a> · checked {date(p["verifiedOn"])} · <a href="/clinical-hours-log/{PAGES[i][0]}/">All {e(PAGES[i][1])}</a></p></section>'
+    body += '<section class="doc-section"><p class="muted small">A summary, not legal advice and not a BBS form. We are not affiliated with or endorsed by the BBS. Check the current form before you rely on it.</p></section>'
+    body += cta("guide-weekly-log", "Clinical Hours Log keeps these columns while you log, and lays out a weekly summary you can copy onto your form (Premium). It is not the official form.")
+    write("bbs-weekly-log", "BBS weekly log: columns for AMFT, APCC and ASW hours", "Which hours go in column A, B and C of the California BBS weekly log, where supervision belongs, and how long to keep it. For AMFT, APCC and ASW.", body, "BBS weekly log",
+          [("Does supervision go in column A or B?", "In B. On the AMFT and APCC logs, individual or triadic supervision and group supervision are sub-categories of B. On the ASW log, direct supervisor contact is counted in B."),
+           ("Do I send the weekly logs to the BBS?", "Keep them. The BBS asks you to hold on to your weekly logs unless it requests them."),
+           ("Do I need a new log when I change supervisors?", "Yes. The form asks for a separate log for each supervisor and for each work setting."),
+           ("How many hours can I count in one week?", f"At most {num(next(r['hours'] for r in by_id['ca-bbs-amft']['rules'] if r['type'] == 'maxCreditedHoursRollingDays'))} hours in any 7 consecutive days, all settings combined.")])
+
+
+def tracker():
+    body = '''<section class="doc-section"><h1>Supervision hours tracker for counselors, therapists and social workers</h1>
+<p>You need three things from a tracker: the right categories for your license, a total you can trust, and a signature before everyone forgets the week. You can do that on paper, in a spreadsheet or in an app.</p>
+<table><thead><tr><th scope="col">What you need</th><th scope="col">Spreadsheet</th><th scope="col">Clinical Hours Log</th></tr></thead><tbody>
+<tr><th scope="row">Log after a session</th><td>Open the file, add a row</td><td>3 taps, or tell Siri</td></tr>
+<tr><th scope="row">Categories for your license</th><td>You set them up</td><td>16 presets with the official source, or your own</td></tr>
+<tr><th scope="row">Finish date</th><td>Your own formula</td><td>Estimated from your last 8 weeks</td></tr>
+<tr><th scope="row">Supervisor signature</th><td>Print it</td><td>Signed on your screen, saved as PDF</td></tr>
+<tr><th scope="row">Your old hours</th><td>Already there</td><td>Imported from CSV, free</td></tr>
+<tr><th scope="row">Price</th><td>Free</td><td>Free up to 40 entries, then Premium</td></tr></tbody></table></section>
+<section class="doc-section"><h2 class="first">What to write down every time</h2><ul><li>The date and how long it took.</li><li>The type of hours: direct, non-clinical, individual or group supervision.</li><li>Who supervised you and where you worked.</li></ul><p>Leave out client names and anything that could identify a client. Start with the <a href="/clinical-hours-log/template/">free spreadsheet</a>, or <a href="/clinical-hours-log/hours/">find the hours for your license</a>.</p></section>'''
+    body += cta("guide-tracker", "No account, no client data. Your first 40 entries, the finish date, one signed PDF and CSV export are free.")
+    write("supervision-hours-tracker", "Supervision hours tracker for LPC, LMFT and LCSW candidates", "Track supervised hours for LPC, LMFT, LCSW or LMHC: what to record, how a spreadsheet compares with an app, and how to get hours signed on time.", body, "Supervision hours tracker",
+          [("How do I track supervision hours for licensure?", "Write down the date, duration, type of hours, supervisor and work setting after every session, add them up by category each week, and have your supervisor sign regularly."),
+           ("Will my board accept an app's PDF?", "Boards decide which forms and signatures they accept, and many have their own form. Use the PDF for your records and copy the totals onto the form your board asks for.")])
 
 
 def xlsx(path):
@@ -271,6 +335,8 @@ def main():
     for p in presets:
         guide(p)
     by_id = {p["id"]: p for p in presets}
+    weekly_log(by_id)
+    tracker()
 
     hub = '<section class="doc-section"><h1>Supervised hours by license</h1><p>How many hours you need, what counts as direct work and how long it has to take. Each page links to the official source and shows the date we checked it.</p></section>'
     for group, ids in GROUPS:

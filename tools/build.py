@@ -36,7 +36,7 @@ def live_card(p, i, lang):
 </div>
 <div class="product-cta">
 <a class="btn btn-light" href="https://apps.apple.com/app/id{escape(p['appStoreId'])}">{t['download']}</a>
-<div class="product-links"><a href="{t['path'].format(slug=slug)}">{t['overview']}</a><a href="/{slug}/support/{t['anchor']}">{t['support']}</a><a href="/{slug}/privacy/{t['anchor']}">{t['privacy']}</a>{extra}</div>
+<div class="product-links"><a href="{escape(p.get("path", {}).get(lang) or t['path'].format(slug=slug))}">{t['overview']}</a><a href="/{slug}/support/{t['anchor']}">{t['support']}</a><a href="/{slug}/privacy/{t['anchor']}">{t['privacy']}</a>{extra}</div>
 </div>
 </article>"""
 

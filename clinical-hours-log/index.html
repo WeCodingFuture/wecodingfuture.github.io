@@ -2,21 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clinical Hours Log: supervised hours tracker for therapists in training</title>
-<meta name="description" content="Log supervised hours in 3 taps or with Siri. See progress by category and an estimated finish date, get a supervisor signature on screen. No account, no client data.">
+<title>Clinical Hours Log &amp; Tracker for LPC, LMFT and LCSW hours</title>
+<meta name="description" content="Track supervised clinical hours on your iPhone: state rules built in, an estimated finish date, and PDFs your supervisor signs on screen. No account.">
 <meta name="theme-color" content="#0A0E13">
 <meta name="apple-itunes-app" content="app-id=6842353155">
 <link rel="canonical" href="https://wecodefuture.net/clinical-hours-log/">
+<link rel="alternate" hreflang="en" href="https://wecodefuture.net/clinical-hours-log/">
+<link rel="alternate" hreflang="tr" href="https://wecodefuture.net/clinical-hours-log/tr/">
+<link rel="alternate" hreflang="x-default" href="https://wecodefuture.net/clinical-hours-log/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="We Code Future">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://wecodefuture.net/clinical-hours-log/">
-<meta property="og:title" content="Clinical Hours Log: supervised hours tracker for therapists in training">
-<meta property="og:description" content="Log supervised hours in 3 taps or with Siri. See progress by category and an estimated finish date, get a supervisor signature on screen. No account, no client data.">
+<meta property="og:title" content="Clinical Hours Log &amp; Tracker for LPC, LMFT and LCSW hours">
+<meta property="og:description" content="Track supervised clinical hours on your iPhone: state rules built in, an estimated finish date, and PDFs your supervisor signs on screen. No account.">
 <meta property="og:image" content="https://wecodefuture.net/assets/img/og-clinical-hours-log.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/clinical-hours-log/guides.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MobileApplication", "name": "Clinical Hours Log", "alternateName": "Klinik Saat Defteri", "url": "https://wecodefuture.net/clinical-hours-log/", "inLanguage": "en", "description": "Track supervised clinical hours on your iPhone: state rules built in, an estimated finish date, and PDFs your supervisor signs on screen. No account.", "image": "https://wecodefuture.net/assets/img/og-clinical-hours-log.png", "applicationCategory": "BusinessApplication", "operatingSystem": "iOS 17 or later", "installUrl": "https://apps.apple.com/app/id6842353155", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "We Code Future", "url": "https://wecodefuture.net/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which licenses does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "Presets for California (AMFT, APCC, ASW), Texas, New York, Florida, Pennsylvania, Illinois, North Carolina and Washington, counseling practicum and internship, Ontario, the UK and Australia. Anywhere else, you set your own categories and goals."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to 40 entries you log yourself. Imported hours, backup, the estimated finish date, one signed PDF and CSV export are free too. Premium removes the limit."}}, {"@type": "Question", "name": "Can I bring hours from a spreadsheet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Import a CSV file, match your columns, check the preview and undo it if something is off. Importing is free."}}, {"@type": "Question", "name": "Does it store client information?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no field for client names and no notes field, and there is no account."}}]}]}</script>
 </head>
 <body>
 <header class="wrap site-header">
@@ -24,16 +31,17 @@
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="none" stroke="#7CF2C4" stroke-width="2"/><path d="M10 10l-4 5 4 5M20 10l4 5-4 5" stroke="#7CF2C4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="15" r="2" fill="#7CF2C4"/></svg>
 we code future</a>
 <nav class="nav" aria-label="Language / Dil">
-<a href="#en">/english</a>
-<a href="#tr">/türkçe</a>
+<a href="/clinical-hours-log/">/english</a>
+<a href="/clinical-hours-log/tr/">/türkçe</a>
 </nav>
 </header>
 
 <main class="doc">
 
 <section class="doc-section" id="en" lang="en">
-<div class="app-head"><img class="product-icon" src="/assets/img/clinical-hours-log-icon.png" width="80" height="80" alt=""><div class="app-head-text"><h1>Clinical Hours Log</h1><span class="status status-live">● LIVE · iPhone</span></div></div>
+<div class="app-head"><img class="product-icon" src="/assets/img/clinical-hours-log-icon.png" width="80" height="80" alt=""><div class="app-head-text"><h1>Clinical Hours Log: supervised hours tracker</h1><span class="status status-live">● LIVE · iPhone</span></div></div>
 <p>Your supervised hours, logged in a few taps. For counselors, therapists, social workers and students on the way to a license.</p>
+<div class="shots"><img src="/assets/img/chl-home.jpg" width="400" height="869" loading="lazy" alt="Progress toward 3,000 hours with an estimated finish date"><img src="/assets/img/chl-log.jpg" width="400" height="869" loading="lazy" alt="Logging a session by category and duration"><img src="/assets/img/chl-signature.jpg" width="400" height="869" loading="lazy" alt="A supervisor signing a weekly summary on screen"></div>
 <ul>
 <li><strong>Fast logging.</strong> Add a session in 3 taps, or use Siri and Shortcuts ("Log session").</li>
 <li><strong>See where you stand.</strong> Progress by category and an estimated finish date. It is an estimate, not a promise.</li>
@@ -43,27 +51,12 @@ we code future</a>
 <li><strong>No account, no client fields, no notes field.</strong> Your hours stay on your device, and you can save a backup file wherever you like.</li>
 </ul>
 <h2>Free guides</h2>
-<ul><li><a class="accent" href="/clinical-hours-log/hours/">Supervised hours by license</a></li><li><a class="accent" href="/clinical-hours-log/calculator/">Finish date calculator</a></li><li><a class="accent" href="/clinical-hours-log/template/">Free log template for Excel and Google Sheets</a></li></ul>
+<ul><li><a class="accent" href="/clinical-hours-log/supervision-hours-tracker/">Supervision hours tracker: app or spreadsheet?</a></li><li><a class="accent" href="/clinical-hours-log/bbs-weekly-log/">BBS weekly log, column by column</a></li><li><a class="accent" href="/clinical-hours-log/california-amft-hours/">California AMFT</a> · <a class="accent" href="/clinical-hours-log/texas-lpc-associate-hours/">Texas LPC Associate</a> · <a class="accent" href="/clinical-hours-log/new-york-lmhc-hours/">New York LMHC</a></li><li><a class="accent" href="/clinical-hours-log/hours/">Supervised hours by license</a></li><li><a class="accent" href="/clinical-hours-log/calculator/">Finish date calculator</a></li><li><a class="accent" href="/clinical-hours-log/template/">Free log template for Excel and Google Sheets</a></li></ul>
 <p><strong>Free:</strong> 1 profile, 40 entries, progress and estimate, small widget, Siri logging, 1 signed PDF and CSV export. <strong>Premium (optional):</strong> unlimited entries, more than one profile, unlimited signed PDFs, the California BBS weekly summary and the medium widget.</p>
 <p class="muted">Clinical Hours Log is a personal planning and record-keeping tool. It is not affiliated with, endorsed by, or connected to any licensing board, professional association or accrediting body. Rule presets summarize publicly posted board requirements as of the date shown in the app and may change; always confirm with your board. Totals and finish dates are estimates. Your board, not this app, decides which hours count. Signed summaries are for your records and for transferring totals to your board's official forms. Not legal advice.</p>
 <div class="doc-actions"><a class="btn btn-light" href="https://apps.apple.com/app/id6842353155?ct=site-main">Download on the App Store</a><a href="/clinical-hours-log/support/#en">Support</a><a href="/clinical-hours-log/privacy/#en">Privacy Policy</a></div>
 </section>
-
-<section class="doc-section" id="tr" lang="tr">
-<div class="app-head"><img class="product-icon" src="/assets/img/clinical-hours-log-icon.png" width="80" height="80" alt=""><div class="app-head-text"><h1>Klinik Saat Defteri</h1><span class="status status-live">● YAYINDA · iPhone</span></div></div>
-<p>Süpervizyon saatlerin, birkaç dokunuşla kayıtta. Terapist adayları ve stajyerler için.</p>
-<ul>
-<li><strong>Hızlı kayıt.</strong> Seansı 3 dokunuşla ekle ya da Siri ve Kısayolları kullan ("Seans kaydet").</li>
-<li><strong>Nerede olduğunu gör.</strong> Kategoriye göre ilerleme ve tahmini bitiş tarihi. Tahmindir, söz değildir.</li>
-<li><strong>Süpervizör imzası ekranda.</strong> Süpervizörün iPhone'unda imzalar, PDF'ini alırsın. Tüm kayıtların CSV'si her zaman ücretsiz.</li>
-<li><strong>Birikmiş saatlerini getir.</strong> Tablonu içe aktar ya da kategori başına tek toplam yaz. Ücretsiz.</li>
-<li><strong>Lisansına göre hedefler.</strong> ABD'nin sekiz eyaleti, Ontario, Birleşik Krallık ve Avustralya için hazır ön ayarlar. Her biri resmî kaynağını ve son kontrol tarihini gösterir. Başka bir yerdeysen hedeflerini kendin girersin.</li>
-<li><strong>Hesap yok, danışan alanı yok, not alanı yok.</strong> Saatlerin cihazında kalır.</li>
-</ul>
-<p><strong>Ücretsiz:</strong> 1 profil, 40 kayıt, ilerleme ve tahmin, küçük widget, Siri ile kayıt, 1 imzalı PDF ve CSV. <strong>Premium (isteğe bağlı):</strong> sınırsız kayıt, birden çok profil, sınırsız imzalı PDF, California BBS haftalık özeti ve orta boy widget.</p>
-<p class="muted">Klinik Saat Defteri kişisel bir planlama ve kayıt aracıdır. hiçbir lisans kurulu, meslek kuruluşu veya akreditasyon kurumu ile bağlantılı değildir, onlar tarafından onaylanmamıştır. Kural ön ayarları, kurulların uygulamada gösterilen tarihteki herkese açık gereksinimlerini özetler ve değişebilir; her zaman kendi kurulunla doğrula. Toplamlar ve bitiş tarihleri tahmindir. Hangi saatlerin sayılacağına bu uygulama değil kurulun karar verir. Hukuki tavsiye değildir.</p>
-<div class="doc-actions"><a class="btn btn-light" href="https://apps.apple.com/app/id6842353155?ct=site-main-tr">App Store'dan indir</a><a href="/clinical-hours-log/support/#tr">Destek</a><a href="/clinical-hours-log/privacy/#tr">Gizlilik Politikası</a></div>
-</section>
+<section class="doc-section"><h2 class="first">Common questions</h2><h3>Which licenses does it cover?</h3><p>Presets for California (AMFT, APCC, ASW), Texas, New York, Florida, Pennsylvania, Illinois, North Carolina and Washington, counseling practicum and internship, Ontario, the UK and Australia. Anywhere else, you set your own categories and goals.</p><h3>Is it free?</h3><p>Yes, up to 40 entries you log yourself. Imported hours, backup, the estimated finish date, one signed PDF and CSV export are free too. Premium removes the limit.</p><h3>Can I bring hours from a spreadsheet?</h3><p>Yes. Import a CSV file, match your columns, check the preview and undo it if something is off. Importing is free.</p><h3>Does it store client information?</h3><p>No. There is no field for client names and no notes field, and there is no account.</p></section>
 </main>
 
 <footer class="site-footer">
