@@ -96,9 +96,11 @@
       }
     },
     {
-      "status": "wip",
-      "id": "oyunlar",
-      "title": {
+      "status": "live",
+      "slug": "medya-patronu",
+      "icon": "/assets/img/medya-patronu-icon.png",
+      "appStoreId": "6843190255",
+      "name": {
         "tr": "Medya Patronu",
         "en": "Media Boss"
       },
@@ -106,15 +108,21 @@
         "tr": "Kasaba gazetesinden radyoya, oradan televizyona: manşeti sen seç, zarfı sen geri çevir. İlk oyunumuz.",
         "en": "From a small-town paper to radio and television: you pick the headline, you turn down the envelope. Our first game."
       },
-      "link": {
-        "href": {
-          "tr": "/medya-patronu/#tr",
-          "en": "/medya-patronu/#en"
-        },
-        "label": {
-          "tr": "Tanıtım",
-          "en": "About"
-        }
+      "tags": {
+        "tr": [
+          "Oyun",
+          "Ücretsiz",
+          "iPhone · iPad"
+        ],
+        "en": [
+          "Game",
+          "Free",
+          "iPhone · iPad"
+        ]
+      },
+      "path": {
+        "tr": "/medya-patronu/",
+        "en": "/medya-patronu/en/"
       }
     }
   ]
