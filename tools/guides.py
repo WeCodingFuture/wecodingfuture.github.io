@@ -4,6 +4,7 @@
 Every number comes from the app's verified preset files (studio repo), so the site and the app can't disagree.
 Usage: python3 tools/guides.py   (run again after presets change; also refreshes sitemap.xml)
 """
+import sitemap
 import datetime
 import json
 import pathlib
@@ -368,12 +369,9 @@ def main():
           [("Can my supervisor sign a spreadsheet?", "Many boards have their own form for signatures. Use the spreadsheet to keep your totals, then copy them to the form your board asks for."),
            ("What should a clinical hours log include?", "At least the date, the number of hours, the type of hours, the supervisor and the work setting. Some boards want a separate log for each supervisor and each setting.")])
 
-    pages = sorted(p.parent.relative_to(ROOT).as_posix() for p in ROOT.rglob("index.html"))
-    urls = [BASE + "/" + ("" if p == "." else p + "/") for p in pages]
-    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"<url><loc>{e(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    urls = sitemap.write(ROOT, BASE)
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
-    print(f"{len(BUILT)} guide pages, {len(urls)} urls in sitemap, live={live()}")
+    print(f"{len(BUILT)} guide pages, {urls} urls in sitemap, live={live()}")
 
 
 if __name__ == "__main__":

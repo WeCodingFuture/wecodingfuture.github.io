@@ -4,6 +4,7 @@
 Limits come from the app's own table (apps/elektriklimiti/Shared/Resources/limits-tr.json), so site and app can't disagree.
 The product pages (elektrik-limiti/index.html, en/index.html) are hand-edited. Usage: python3 tools/elektrik.py
 """
+import sitemap
 import json
 import pathlib
 from html import escape as e
@@ -248,10 +249,8 @@ def main():
     for p in PAGES:
         assert len(p["title"]) <= 70 and 110 <= len(p["desc"]) <= 165, (p["slug"], len(p["title"]), len(p["desc"]))
         page(p)
-    urls = [BASE + "/" + ("" if x == "." else x + "/") for x in sorted(i.parent.relative_to(ROOT).as_posix() for i in ROOT.rglob("index.html"))]
-    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"<url><loc>{e(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
-    print(f"{len(PAGES)} guides, {len(urls)} urls in sitemap")
+    urls = sitemap.write(ROOT, BASE)
+    print(f"{len(PAGES)} guides, {urls} urls in sitemap")
 
 
 if __name__ == "__main__":
