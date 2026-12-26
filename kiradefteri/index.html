@@ -2,8 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kira Defteri: kira artış oranı hesaplama ve kira takibi · Rent Ledger</title>
-<meta name="description" content="Kira artış oranı hesaplama (TBK 344, TÜFE 12 aylık ortalama), kira sözleşmesi, ödeme ve dekont takibi. Hesap yok, reklam yok. TBK 344 rent-increase limit calculator and rent tracker for iPhone.">
+<title>Kira Defteri: kira artış oranı hesaplama ve kira takibi</title>
+<meta name="description" content="Kira artış oranı hesaplama (TBK 344, TÜFE 12 aylık ortalama), kira sözleşmesi, ödeme ve dekont takibi. iPhone için. Hesap yok, reklam yok.">
 <meta name="theme-color" content="#0A0E13">
 <meta name="apple-itunes-app" content="app-id=6838456455, affiliate-data=pt=129851323&amp;ct=web-kira-tanitim-banner">
 <link rel="canonical" href="https://wecodefuture.net/kiradefteri/">
@@ -18,54 +18,133 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Kira Defteri", "alternateName": "Rent Ledger", "url": "https://wecodefuture.net/kiradefteri/", "inLanguage": ["tr", "en"], "description": "Kira artış üst sınırını TBK 344'e göre hesaplayan; sözleşme, ödeme ve dekontları tek yerde tutan iPhone uygulaması.", "image": "https://wecodefuture.net/assets/img/og-kiradefteri.png", "applicationCategory": "FinanceApplication", "operatingSystem": "iOS 17 or later", "installUrl": "https://apps.apple.com/app/id6838456455", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "author": {"@type": "Organization", "name": "We Code Future", "url": "https://wecodefuture.net/"}}</script>
 </head>
-<body>
+<body class="t-kira">
 <header class="wrap site-header">
 <a class="brand" href="/">
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="none" stroke="#7CF2C4" stroke-width="2"/><path d="M10 10l-4 5 4 5M20 10l4 5-4 5" stroke="#7CF2C4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="15" r="2" fill="#7CF2C4"/></svg>
 we code future</a>
-<nav class="nav" aria-label="Language / Dil">
-<a href="#tr">/türkçe</a>
-<a href="#en">/english</a>
+<button class="menu-btn" type="button" popovertarget="menu" aria-label="Menüyü aç"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h16M3 15h16"/></svg></button>
+<nav class="nav" id="menu" popover aria-label="Menü" onclick="this.hidePopover&&this.hidePopover()">
+<a href="/#urunler">/ürünler</a>
+<a href="/kira-artis-hesaplama/">/hesaplama</a>
+<a href="#tr" lang="tr">/türkçe</a>
+<a href="#en" lang="en">/english</a>
 </nav>
 </header>
 
-<main class="doc">
+<main class="bi">
 
-<section class="doc-section" id="tr" lang="tr">
-<div class="app-head"><img class="product-icon" src="/assets/img/kiradefteri-icon.png" width="80" height="80" alt=""><div class="app-head-text"><h1>Kira Defteri</h1><span class="status status-live">● YAYINDA · App Store · iPhone</span></div></div>
-<p>Kira artış üst sınırını TBK 344'e göre hesaplayın (bilgilendirme amaçlı), sözleşmelerinizi ve ödemelerinizi tek yerde takip edin.</p>
-<ul>
-<li>TÜFE 12 aylık ortalamasına göre hesaplanan üst sınır (TBK m.344), geçmiş dönem kurallarıyla.</li>
-<li>Ev sahibi ve kiracı modu; kiracıya gönderilecek hazır artış mesajı.</li>
-<li>Ödeme defteri, dekont arşivi ve yenileme hatırlatıcıları.</li>
-<li>Hesap yok, reklam yok; verileriniz yalnızca cihazınızda.</li>
-</ul>
-<p class="muted">Bu hesaplama bilgilendirme amaçlıdır, hukuki tavsiye değildir. Sözleşmenizdeki hükümler ve güncel mevzuat için bir avukata danışın.</p>
-<p>Önce denemek ister misiniz? <a href="/kira-artis-hesaplama/">Ücretsiz kira artış oranı hesaplayıcısını</a> web'de kullanın: yenileme ayını ve mevcut kirayı girin, güncel TÜFE oranıyla yeni kira üst sınırını görün.</p>
-<div class="doc-actions"><a class="btn btn-light" href="https://apps.apple.com/app/id6838456455?pt=129851323&amp;ct=web-kira-tanitim&amp;mt=8">App Store'dan indir</a><a href="/kira-artis-hesaplama/">Kira artış hesaplama</a><a href="/kiradefteri/support/#tr">Destek</a><a href="/kiradefteri/privacy/#tr">Gizlilik Politikası</a></div>
+<div id="tr" lang="tr">
+<section class="stage t-kira">
+<div class="stage-in">
+<div class="stage-text">
+<img class="app-icon" src="/assets/img/kiradefteri-icon.png" width="84" height="84" decoding="async" alt="">
+<h1>Kira Defteri <span>Kiran en fazla ne kadar artar?</span></h1>
+<p class="sub-lead">Yeni kira üst sınırını TBK 344 ve TÜFE oranıyla gör. Sözleşmeler, ödemeler ve dekontlar tek defterde.</p>
+<div class="get"><a class="store" href="https://apps.apple.com/app/id6838456455?pt=129851323&amp;ct=web-kira-tanitim-ust&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>App Store'dan indir</a><p class="qr"><img src="/assets/img/qr-kiradefteri.svg" width="84" height="84" decoding="async" alt="App Store bağlantısı için QR kod"><span>iPhone kamerasıyla okut, App Store açılsın.</span></p></div>
+<ul class="facts"><li>iPhone</li><li>Ücretsiz indir</li><li>Hesap yok, reklam yok</li></ul>
+</div>
+<div class="stage-shots">
+<div class="phone"><img src="/assets/img/kd-lease-tr.webp" width="720" height="1463" decoding="async" alt="Sözleşme ekranı: güncel kira ve ay ay ödemeler"></div>
+<img class="card-shot float" src="/assets/img/kd-result-tr.webp" width="840" height="1042" decoding="async" alt="TBK 344'e göre yeni kira üst sınırı">
+</div>
+</div>
 </section>
 
-<section class="doc-section" id="en" lang="en">
-<div class="app-head"><img class="product-icon" src="/assets/img/kiradefteri-icon.png" width="80" height="80" alt=""><div class="app-head-text"><h1>Rent Ledger</h1><span class="status status-live">● LIVE · App Store · iPhone</span></div></div>
-<p>Calculate the TBK 344 rent-increase limit in Türkiye (for information only) and keep your leases and payments in one place.</p>
-<ul>
-<li>Upper limit calculated from the 12-month average CPI (TBK Art. 344), including historical rules.</li>
-<li>Landlord and tenant modes; a ready-to-send increase message.</li>
-<li>Payment ledger, receipt archive and renewal reminders.</li>
-<li>No account, no ads; your data stays on your device.</li>
-</ul>
-<p class="muted">For information only, not legal advice. Check your lease and local law.</p>
-<div class="doc-actions"><a class="btn btn-light" href="https://apps.apple.com/app/id6838456455?pt=129851323&amp;ct=web-kira-tanitim-en&amp;mt=8">Download on the App Store</a><a href="/kiradefteri/support/#en">Support</a><a href="/kiradefteri/privacy/#en">Privacy Policy</a></div>
+<section class="wrap block">
+<h2>Yenileme ayında işin kolay</h2>
+<div class="bento">
+<div class="tile tile-3 c-red">
+<div><h3>İstenen zam sınırı aşıyor mu?</h3><p>Kiracıysan istenen tutarı yaz, üst sınırla farkını ücretsiz gör.</p></div>
+<div class="full"><img class="card-shot" src="/assets/img/kd-tenant-tr.webp" width="840" height="961" loading="lazy" decoding="async" alt="İstenen artış hesaplanan üst sınırın üzerinde"></div></div>
+<div class="tile tile-3 c-amber">
+<div><h3>Kira artış bildirimi, PDF olarak</h3><p>Hesabın sonucunu tek sayfalık yazıya çevir; paylaş, yazdır, imzala. Ücretsiz.</p></div>
+<div class="full"><img class="card-shot" src="/assets/img/kd-notice-tr.webp" width="840" height="929" loading="lazy" decoding="async" alt="Kira artış bildirimi yazısı"></div></div>
+<div class="tile tile-4 tile-row c-cream">
+<div><h3>Kira ödendi mi? Ay ay gör</h3><p>Ödendi, Bekliyor ya da Gecikti. Kısmi ödeme ve not ekleyebilirsin.</p><ul class="chips"><li>Yıllık ödeme özeti (PDF), Pro</li><li>Dekont arşivi, Pro</li></ul></div>
+<div class="shot"><div class="phone"><img src="/assets/img/kd-lease-tr.webp" width="720" height="1463" loading="lazy" decoding="async" alt="Ödeme defteri"></div></div></div>
+<div class="tile c-green">
+<div><h3>Zamanında haber verir</h3><p>Ödeme gününde, ödeme gecikince, yenilemeden 3 hafta önce ve yeni oran açıklanınca.</p></div>
+<div class="shot"><div class="phone"><img src="/assets/img/kd-leases-tr.webp" width="720" height="1463" loading="lazy" decoding="async" alt="Sözleşme listesi ve yenileme tarihleri"></div></div></div>
+</div>
 </section>
+
+<section class="wrap block">
+<h2>Ücretsiz ve Pro</h2>
+<div class="plans">
+<div class="plan"><h3>Ücretsiz</h3><p>Bir ev için eksiksiz.</p><ul><li>Hesaplayıcının tamamı ve hazır mesaj</li><li>Kira artış bildirimi (PDF)</li><li>TÜFE oran tablosu, her ay güncel</li><li>1 aktif sözleşme ve tam ödeme defteri</li><li>Tüm hatırlatmalar</li></ul></div>
+<div class="plan"><h3>Pro</h3><p>Aylık, yıllık ya da tek seferlik ömür boyu.</p><ul><li>Sınırsız sözleşme</li><li>Dekont arşivi: fotoğraf ya da belge tarama</li><li>Yıllık ödeme özeti (PDF)</li></ul></div>
+</div>
+<div class="closing t-kira">
+<div class="closing-name"><img src="/assets/img/kiradefteri-icon.png" width="76" height="76" loading="lazy" decoding="async" alt=""><span>Kira işini tek deftere topla.</span></div>
+<div class="get"><a class="store" href="https://apps.apple.com/app/id6838456455?pt=129851323&amp;ct=web-kira-tanitim&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>App Store'dan indir</a><p class="qr"><img src="/assets/img/qr-kiradefteri.svg" width="84" height="84" decoding="async" alt="App Store bağlantısı için QR kod"><span>iPhone kamerasıyla okut, App Store açılsın.</span></p></div>
+</div>
+<p class="note">Önce denemek ister misin? <a class="accent" href="/kira-artis-hesaplama/">Ücretsiz kira artış oranı hesaplayıcısı</a> web'de: yenileme ayını ve mevcut kirayı gir, güncel TÜFE oranıyla yeni kira üst sınırını gör.</p>
+<p class="note">Bu hesaplama bilgilendirme amaçlıdır, hukuki tavsiye değildir. Sözleşmenizdeki hükümler ve güncel mevzuat için bir avukata danışın.</p>
+</section>
+<div class="wrap page-links"><a href="/kiradefteri/support/#tr">Destek</a><a href="/kiradefteri/privacy/#tr">Gizlilik Politikası</a><a href="#en" lang="en">English</a></div>
+</div>
+
+<div id="en" lang="en">
+<section class="stage t-kira">
+<div class="stage-in">
+<div class="stage-text">
+<img class="app-icon" src="/assets/img/kiradefteri-icon.png" width="84" height="84" decoding="async" alt="">
+<h1>Rent Ledger <span>What is the most the rent can rise?</span></h1>
+<p class="sub-lead">See the rent limit in Türkiye under TBK 344 and the CPI rate. Leases, payments and receipts in one ledger.</p>
+<div class="get"><a class="store" href="https://apps.apple.com/app/id6838456455?pt=129851323&amp;ct=web-kira-tanitim-ust-en&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download on the App Store</a><p class="qr"><img src="/assets/img/qr-kiradefteri.svg" width="84" height="84" decoding="async" alt="QR code for the App Store link"><span>Scan with your iPhone camera to open the App Store.</span></p></div>
+<ul class="facts"><li>iPhone</li><li>Free download</li><li>No account, no ads</li></ul>
+</div>
+<div class="stage-shots">
+<div class="phone"><img src="/assets/img/kd-lease-en.webp" width="720" height="1463" loading="lazy" decoding="async" alt="Lease screen: current rent and payments month by month"></div>
+<img class="card-shot float" src="/assets/img/kd-result-en.webp" width="840" height="1004" loading="lazy" decoding="async" alt="The maximum new rent under TBK 344">
+</div>
+</div>
+</section>
+
+<section class="wrap block">
+<h2>Ready for the renewal month</h2>
+<div class="bento">
+<div class="tile tile-3 c-red">
+<div><h3>Is the proposed increase over the limit?</h3><p>Tenants enter the proposed rent and see the difference from the limit, free.</p></div>
+<div class="full"><img class="card-shot" src="/assets/img/kd-tenant-en.webp" width="840" height="923" loading="lazy" decoding="async" alt="The proposed increase is over the calculated limit"></div></div>
+<div class="tile tile-3 c-amber">
+<div><h3>A rent increase notice, as a PDF</h3><p>Turn the result into a one-page letter to share, print and sign. Free.</p></div>
+<div class="full"><img class="card-shot" src="/assets/img/kd-notice-en.webp" width="840" height="929" loading="lazy" decoding="async" alt="Rent increase notice letter"></div></div>
+<div class="tile tile-4 tile-row c-cream">
+<div><h3>Has the rent arrived? See it by month</h3><p>Paid, Pending or Late. Add partial payments and notes.</p><ul class="chips"><li>Yearly payment summary (PDF), Pro</li><li>Receipt archive, Pro</li></ul></div>
+<div class="shot"><div class="phone"><img src="/assets/img/kd-lease-en.webp" width="720" height="1463" loading="lazy" decoding="async" alt="Payment ledger"></div></div></div>
+<div class="tile c-green">
+<div><h3>It reminds you in time</h3><p>On payment day, when a payment is late, 3 weeks before the renewal and when the new rate is out.</p></div>
+<div class="shot"><div class="phone"><img src="/assets/img/kd-leases-en.webp" width="720" height="1463" loading="lazy" decoding="async" alt="Lease list with renewal dates"></div></div></div>
+</div>
+</section>
+
+<section class="wrap block">
+<h2>Free and Pro</h2>
+<div class="plans">
+<div class="plan"><h3>Free</h3><p>Complete for one home.</p><ul><li>All calculator modes and the ready message</li><li>Rent increase notice (PDF)</li><li>CPI rate table, updated monthly</li><li>1 active lease with its full ledger</li><li>All reminders</li></ul></div>
+<div class="plan"><h3>Pro</h3><p>Monthly, yearly, or a one-time lifetime purchase.</p><ul><li>Unlimited leases</li><li>Receipt archive: photos or scanned documents</li><li>Yearly payment summary (PDF)</li></ul></div>
+</div>
+<div class="closing t-kira">
+<div class="closing-name"><img src="/assets/img/kiradefteri-icon.png" width="76" height="76" loading="lazy" decoding="async" alt=""><span>Keep the rent in one ledger.</span></div>
+<div class="get"><a class="store" href="https://apps.apple.com/app/id6838456455?pt=129851323&amp;ct=web-kira-tanitim-en&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download on the App Store</a><p class="qr"><img src="/assets/img/qr-kiradefteri.svg" width="84" height="84" decoding="async" alt="QR code for the App Store link"><span>Scan with your iPhone camera to open the App Store.</span></p></div>
+</div>
+<p class="note">Want to try it first? The <a class="accent" href="/kira-artis-hesaplama/">free rent increase calculator</a> (in Turkish) works in your browser: pick the renewal month, enter the current rent and see the limit at the current CPI rate.</p>
+<p class="note">For information only, not legal advice. Check your lease and local law.</p>
+</section>
+<div class="wrap page-links"><a href="/kiradefteri/support/#en">Support</a><a href="/kiradefteri/privacy/#en">Privacy Policy</a><a href="#tr" lang="tr">Türkçe</a></div>
+</div>
 </main>
 
 <footer class="site-footer">
 <div class="wrap">
+<nav class="foot-links" aria-label="Ürünler"><a href="/kiradefteri/#tr">Kira Defteri</a><a href="/elektrik-limiti/">Elektrik Limiti</a><a href="/clinical-hours-log/tr/">Klinik Saat Defteri</a><a href="/medya-patronu/">Medya Patronu</a></nav>
 <span>We Code Future, Cumhur Çetinkaya'nın bağımsız geliştirici olarak kullandığı stüdyo adıdır. / We Code Future is the studio name of independent developer Cumhur Çetinkaya. © 2026</span>
 <a class="mono" href="mailto:destek@wecodefuture.net">destek@wecodefuture.net</a>
 </div>
 </footer>
 </body></html>
-

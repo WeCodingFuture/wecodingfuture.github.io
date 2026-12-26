@@ -28,7 +28,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wecodefuture.net/#studio", "name": "We Code Future", "url": "https://wecodefuture.net/", "logo": "https://wecodefuture.net/apple-touch-icon.png", "email": "destek@wecodefuture.net", "founder": {"@type": "Person", "name": "Cumhur Çetinkaya"}}, {"@type": "WebSite", "name": "We Code Future", "url": "https://wecodefuture.net/en/", "inLanguage": "en", "publisher": {"@id": "https://wecodefuture.net/#studio"}}]}</script>
 </head>
 <body>
 
@@ -36,11 +37,13 @@
 <a class="brand" href="/en/">
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="none" stroke="#7CF2C4" stroke-width="2"/><path d="M10 10l-4 5 4 5M20 10l4 5-4 5" stroke="#7CF2C4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="15" r="2" fill="#7CF2C4"/></svg>
 we code future</a>
-<nav class="nav" aria-label="Main menu">
+<button class="menu-btn" type="button" popovertarget="menu" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h16M3 15h16"/></svg></button>
+<nav class="nav" id="menu" popover aria-label="Main menu" onclick="this.hidePopover&&this.hidePopover()">
 <a href="#products">/products</a>
+<a href="#tools">/tools</a>
 <a href="#principles">/principles</a>
 <a href="mailto:destek@wecodefuture.net">/contact</a>
-<a class="lang-btn" href="/" hreflang="tr" lang="tr">TR</a>
+<a class="lang-btn" href="/" hreflang="tr" lang="tr" aria-label="Türkçe">TR</a>
 </nav>
 </header>
 
@@ -48,90 +51,132 @@ we code future</a>
 <section class="wrap hero">
 <span class="eyebrow">// independent iPhone studio</span>
 <h1>Coding the future. <span>One app at a time.</span></h1>
+<div>
 <p class="lead">We design, build and ship iPhone apps that solve a real problem, and games for short breaks.</p>
 <div class="actions">
 <a class="btn btn-primary" href="#products">Explore products</a>
 <a class="btn btn-ghost" href="mailto:destek@wecodefuture.net">Write to us</a>
 </div>
+</div>
 </section>
+
+<!-- Pillars and products are generated from tools/products.json by tools/build.py; do not edit by hand. -->
+<div class="wrap pillars">
+<!-- pillars:start -->
+<a class="pillar t-kira" href="#kiradefteri">
+<span class="pillar-name"><img src="/assets/img/kiradefteri-icon.png" width="40" height="40" alt="">Rent Ledger</span>
+<div class="phone"><img src="/assets/img/kd-lease-en.webp" width="720" height="1463" decoding="async" alt="Rent Ledger: a lease with its monthly payments"></div>
+</a>
+<a class="pillar t-elektrik" href="#elektrik-limiti">
+<span class="pillar-name"><img src="/assets/img/elektrik-limiti-icon.png" width="40" height="40" alt="">Electricity Limit</span>
+<div class="phone"><img src="/assets/img/el-limit-en.webp" width="720" height="1564" decoding="async" alt="Electricity Limit: 47 percent of the yearly limit used"></div>
+</a>
+<a class="pillar t-klinik" href="#clinical-hours-log">
+<span class="pillar-name"><img src="/assets/img/clinical-hours-log-icon.png" width="40" height="40" alt="">Clinical Hours Log</span>
+<div class="phone"><img src="/assets/img/chl-home-en.webp" width="720" height="1565" decoding="async" alt="Clinical Hours Log: progress toward 3,000 hours"></div>
+</a>
+<a class="pillar t-medya" href="#medya-patronu">
+<span class="pillar-name"><img src="/assets/img/medya-patronu-icon.png" width="40" height="40" alt="">Media Boss</span>
+<div class="phone"><img src="/assets/img/mp-desk-en.webp" width="720" height="1566" decoding="async" alt="Media Boss: the front page desk"></div>
+</a>
+<!-- pillars:end -->
+</div>
 
 <section id="products" class="wrap products">
 <div class="section-head">
 <h2>Product log</h2>
-<span class="count">4 entries</span>
+<span class="count">4 products</span>
 </div>
-<!-- Generated from tools/products.json by tools/build.py; do not edit by hand. -->
+<div class="shows">
 <!-- products:start -->
-<article class="product" id="kiradefteri">
-<span class="idx">01</span>
-<img class="product-icon" src="/assets/img/kiradefteri-icon.png" width="96" height="96" alt="">
-<div class="product-body">
-<div class="product-title"><h3>Rent Ledger</h3><span class="status status-live">● LIVE</span></div>
-<p>Calculates the rent-increase cap from Türkiye&#x27;s CPI; leases, payments and receipts in one place. No account, your data stays on your device.</p>
-<div class="tags"><span>iPhone</span><span>Türkçe · English</span><span>Rates updated monthly</span></div>
+<article class="show show-wide t-kira" id="kiradefteri">
+<div class="show-text">
+<div class="show-name"><img src="/assets/img/kiradefteri-icon.png" width="52" height="52" loading="lazy" alt="">Rent Ledger</div>
+<h3>What is the most the rent can rise?</h3>
+<p>See the limit from Türkiye&#x27;s CPI rate, turn it into a PDF notice and follow payments month by month.</p>
+<ul class="facts"><li>iPhone</li><li>No account, no ads</li><li>Rates updated monthly</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6838456455?pt=129851323&amp;ct=web-kira-ana-en&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download on the App Store</a>
+<div class="show-links"><a href="/kiradefteri/#en">Overview</a><a href="/kiradefteri/support/#en">Support</a><a href="/kiradefteri/privacy/#en">Privacy</a></div>
 </div>
-<div class="product-cta">
-<a class="btn btn-light" href="https://apps.apple.com/app/id6838456455">Download on the App Store</a>
-<div class="product-links"><a href="/kiradefteri/#en">Overview</a><a href="/kiradefteri/support/#en">Support</a><a href="/kiradefteri/privacy/#en">Privacy</a></div>
-</div>
-</article>
-
-<article class="product" id="elektrik-limiti">
-<span class="idx">02</span>
-<img class="product-icon" src="/assets/img/elektrik-limiti-icon.png" width="96" height="96" alt="">
-<div class="product-body">
-<div class="product-title"><h3>Electricity Limit</h3><span class="status status-live">● LIVE</span></div>
-<p>Türkiye&#x27;s 2027 limit is 3,000 kWh, and 2026 use counts. See what is used, when you&#x27;d pass it and when the higher tariff would start.</p>
-<div class="tags"><span>iPhone</span><span>Türkçe · English</span><span>No account</span></div>
-</div>
-<div class="product-cta">
-<a class="btn btn-light" href="https://apps.apple.com/app/id6839972006">Download on the App Store</a>
-<div class="product-links"><a href="/elektrik-limiti/en/">Overview</a><a href="/elektrik-limiti/support/#en">Support</a><a href="/elektrik-limiti/privacy/#en">Privacy</a></div>
+<div class="show-shots">
+<div class="phone"><img src="/assets/img/kd-lease-en.webp" width="720" height="1463" loading="lazy" decoding="async" alt="Lease screen: current rent and payments month by month"></div>
+<img src="/assets/img/kd-result-en.webp" width="840" height="1004" loading="lazy" decoding="async" alt="Result card: the maximum new rent under TBK 344" class="card-shot">
 </div>
 </article>
 
-<article class="product" id="clinical-hours-log">
-<span class="idx">03</span>
-<img class="product-icon" src="/assets/img/clinical-hours-log-icon.png" width="96" height="96" alt="">
-<div class="product-body">
-<div class="product-title"><h3>Clinical Hours Log</h3><span class="status status-live">● LIVE</span></div>
-<p>Supervised hours and an estimated finish date for pre-licensed counselors in the US.</p>
-<div class="tags"><span>iPhone</span><span>Türkçe · English</span><span>No account</span></div>
+<article class="show t-elektrik" id="elektrik-limiti">
+<div class="show-text">
+<div class="show-name"><img src="/assets/img/elektrik-limiti-icon.png" width="52" height="52" loading="lazy" alt="">Electricity Limit</div>
+<h3>How much of 3,000 kWh is left?</h3>
+<p>Türkiye&#x27;s home limit for 2027 is 3,000 kWh, and 2026 use counts. See the month you would pass it and the day the higher tariff starts.</p>
+<ul class="facts"><li>iPhone</li><li>No account, no ads</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6839972006?pt=129851323&amp;ct=web-elektrik-ana-en&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download on the App Store</a>
+<div class="show-links"><a href="/elektrik-limiti/en/">Overview</a><a href="/elektrik-limiti/support/#en">Support</a><a href="/elektrik-limiti/privacy/#en">Privacy</a></div>
 </div>
-<div class="product-cta">
-<a class="btn btn-light" href="https://apps.apple.com/app/id6842353155">Download on the App Store</a>
-<div class="product-links"><a href="/clinical-hours-log/">Overview</a><a href="/clinical-hours-log/support/#en">Support</a><a href="/clinical-hours-log/privacy/#en">Privacy</a></div>
+<div class="show-shots">
+<div class="phone"><img src="/assets/img/el-limit-en.webp" width="720" height="1564" loading="lazy" decoding="async" alt="Limit screen: usage ring, kWh left and the estimated pass month"></div>
 </div>
 </article>
 
-<article class="product" id="medya-patronu">
-<span class="idx">04</span>
-<img class="product-icon" src="/assets/img/medya-patronu-icon.png" width="96" height="96" alt="">
-<div class="product-body">
-<div class="product-title"><h3>Media Boss</h3><span class="status status-live">● LIVE</span></div>
-<p>From a small-town paper to radio and television: you pick the headline, you turn down the envelope. Our first game.</p>
-<div class="tags"><span>Game</span><span>Free</span><span>iPhone · iPad</span></div>
+<article class="show t-klinik" id="clinical-hours-log">
+<div class="show-text">
+<div class="show-name"><img src="/assets/img/clinical-hours-log-icon.png" width="52" height="52" loading="lazy" alt="">Clinical Hours Log</div>
+<h3>Supervised hours, at a glance</h3>
+<p>Log a session in three taps, see an estimated finish date and get your supervisor&#x27;s signature on screen.</p>
+<ul class="facts"><li>iPhone and iPad</li><li>No account, no client names</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6842353155?pt=129851323&amp;ct=web-klinik-ana-en&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download on the App Store</a>
+<div class="show-links"><a href="/clinical-hours-log/">Overview</a><a href="/clinical-hours-log/support/#en">Support</a><a href="/clinical-hours-log/privacy/#en">Privacy</a></div>
 </div>
-<div class="product-cta">
-<a class="btn btn-light" href="https://apps.apple.com/app/id6843190255">Download on the App Store</a>
-<div class="product-links"><a href="/medya-patronu/en/">Overview</a><a href="/medya-patronu/support/#en">Support</a><a href="/medya-patronu/privacy/#en">Privacy</a></div>
+<div class="show-shots">
+<div class="phone"><img src="/assets/img/chl-home-en.webp" width="720" height="1565" loading="lazy" decoding="async" alt="Home screen: logged hours, estimated finish and categories"></div>
+</div>
+</article>
+
+<article class="show show-wide t-medya" id="medya-patronu">
+<div class="show-text">
+<div class="show-name"><img src="/assets/img/medya-patronu-icon.png" width="52" height="52" loading="lazy" alt="">Media Boss</div>
+<h3>Your headline. Your envelope.</h3>
+<p>Start with a small-town paper, add radio and television, spread across 81 provinces. A tycoon game that laughs at the news business.</p>
+<ul class="facts"><li>Game</li><li>Free</li><li>iPhone and iPad</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6843190255?pt=129851323&amp;ct=web-medya-ana-en&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download on the App Store</a>
+<div class="show-links"><a href="/medya-patronu/en/">Overview</a><a href="/medya-patronu/support/#en">Support</a><a href="/medya-patronu/privacy/#en">Privacy</a></div>
+</div>
+<div class="show-shots">
+<div class="phone"><img src="/assets/img/mp-desk-en.webp" width="720" height="1566" loading="lazy" decoding="async" alt="Paper screen: front page and print run"></div>
+<div class="phone"><img src="/assets/img/mp-envelope-en.webp" width="720" height="1566" loading="lazy" decoding="async" alt="Bribe envelope: take it, refuse, haggle or secretly record"></div>
+<div class="phone"><img src="/assets/img/mp-radio-en.webp" width="720" height="1566" loading="lazy" decoding="async" alt="Live radio: the BEEP button"></div>
 </div>
 </article>
 <!-- products:end -->
+</div>
+</section>
+
+<section id="tools" class="wrap tools">
+<div class="section-head">
+<h2>Free web tools</h2>
+<span class="mono accent">No download, no account</span>
+</div>
+<ul class="tool-list">
+<li><a href="/kira-artis-hesaplama/" hreflang="tr"><strong>Rent increase calculator</strong><span>The rent limit in Türkiye at the current CPI rate (page in Turkish)</span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a></li>
+<li><a href="/elektrik-limiti/" hreflang="tr"><strong>Electricity limit calculator</strong><span>How much is used and when you would pass it (page in Turkish)</span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a></li>
+<li><a href="/clinical-hours-log/calculator/"><strong>Supervised hours calculator</strong><span>An estimated finish date from the hours you have left</span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a></li>
+<li><a href="/clinical-hours-log/template/"><strong>Supervised hours log template</strong><span>For Excel and Google Sheets</span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a></li>
+</ul>
 </section>
 
 <section id="principles" class="principles">
 <div class="wrap"><div class="principles-grid">
-<div class="principle"><span class="mono">principle_01</span><h3>One job, done well</h3><p>Every product focuses on a single problem. No needless menus or steps.</p></div>
-<div class="principle"><span class="mono">principle_02</span><h3>Clear pricing</h3><p>Terms are written plainly; purchases can always be restored.</p></div>
-<div class="principle"><span class="mono">principle_03</span><h3>Respect for your data</h3><p>Every product's privacy page says plainly what it collects.</p></div>
+<div class="principle"><h3>One job, done well</h3><p>Every product focuses on a single problem. No needless menus or steps.</p></div>
+<div class="principle"><h3>Clear pricing</h3><p>Terms are written plainly; subscriptions and permanent purchases can always be restored.</p></div>
+<div class="principle"><h3>Respect for your data</h3><p>Every product's privacy page says plainly what it collects.</p></div>
 </div></div>
 </section>
 </main>
 
 <footer class="site-footer">
 <div class="wrap">
-<span>We Code Future is the studio name used by independent developer Cumhur Çetinkaya. © 2026</span>
+<nav class="foot-links" aria-label="Products"><a href="/kiradefteri/#en">Rent Ledger</a><a href="/elektrik-limiti/en/">Electricity Limit</a><a href="/clinical-hours-log/">Clinical Hours Log</a><a href="/medya-patronu/en/">Media Boss</a></nav>
+<span>We Code Future is the studio name of independent developer Cumhur Çetinkaya. © 2026</span>
 <a class="mono" href="mailto:destek@wecodefuture.net">destek@wecodefuture.net</a>
 </div>
 </footer>

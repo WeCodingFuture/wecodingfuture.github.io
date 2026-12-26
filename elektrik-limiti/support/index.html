@@ -3,14 +3,24 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elektrik Limiti Destek · Electricity Limit Support</title>
-<meta name="description" content="Elektrik Limiti uygulaması için destek: sık sorulan sorular, hesabın nasıl yapıldığı ve satın alımları geri yükleme. İletişim: destek@wecodefuture.net"><meta name="theme-color" content="#0A0E13">
+<meta name="description" content="Elektrik Limiti uygulaması için destek: sık sorulan sorular, hesabın nasıl yapıldığı ve satın alımları geri yükleme. Support is also in English.">
+<meta name="theme-color" content="#0A0E13">
 <link rel="canonical" href="https://wecodefuture.net/elektrik-limiti/support/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="We Code Future">
+<meta property="og:url" content="https://wecodefuture.net/elektrik-limiti/support/">
+<meta property="og:title" content="Elektrik Limiti Destek · Electricity Limit Support">
+<meta property="og:description" content="Elektrik Limiti uygulaması için destek: sık sorulan sorular, hesabın nasıl yapıldığı ve satın alımları geri yükleme. Support is also in English.">
+<meta property="og:image" content="https://wecodefuture.net/assets/img/og-elektrik-limiti.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/clinical-hours-log/guides.css?v=3">
 </head>
-<body>
+<body class="t-elektrik">
 <header class="wrap site-header">
 <a class="brand" href="/">
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="none" stroke="#7CF2C4" stroke-width="2"/><path d="M10 10l-4 5 4 5M20 10l4 5-4 5" stroke="#7CF2C4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="15" r="2" fill="#7CF2C4"/></svg>
@@ -22,38 +32,76 @@ we code future</a>
 </header>
 
 <main class="doc">
+<p class="trail mono"><a href="/elektrik-limiti/" lang="tr">Elektrik Limiti</a> / <a href="/elektrik-limiti/en/" lang="en">Electricity Limit</a></p>
 
 <section class="doc-section" id="tr" lang="tr">
 <h1>Elektrik Limiti — Destek</h1>
 <p>Sorular, hatalar veya öneriler: <a href="mailto:destek@wecodefuture.net">destek@wecodefuture.net</a>. Genellikle 2 iş günü içinde yanıt veririz.</p>
-<h2>Sık sorulan sorular</h2>
-<p><strong>Limit değerleri nereden geliyor?</strong> Mesken için 2026'da 4.000 kWh (EPDK Kurul Kararı 13912, Resmî Gazete 31.10.2025), 2027'de 3.000 kWh (EPDK Kurul Kararı 15005, Resmî Gazete 31.10.2026). Başlangıç tarihi kuralı Son Kaynak Tedarik Tarifesinin Düzenlenmesi Hakkında Tebliğ m.8(3)'e dayanır. Uygulamada "Kural ve kaynak" ekranında bağlantılar var.</p>
-<p><strong>Yüksek tarife hangi tarihte başlar?</strong> Limitin aşıldığı ayı izleyen üçüncü ayın ilk günü (ör. Mayıs → 1 Ağustos). Daha önce yüksek tarifeye geçmiş abonelerde yeni aşımda hemen başlar.</p>
-<p><strong>Hesap kesin mi?</strong> Hayır, tahminidir ve bilgilendirme amaçlıdır. Hesap senin girdiğin okumalara dayanır; fatura dönemleri takvim aylarıyla örtüşmeyebilir. Kesin tespiti dağıtım şirketin yapar.</p>
-<p><strong>Uygulama EPDK'nın ya da dağıtım şirketimin mi?</strong> Hayır. Elektrik Limiti; EPDK'nın, Bakanlığın ya da bir dağıtım veya tedarik şirketinin uygulaması değildir ve onlarla bağlantısı yoktur.</p>
-<p><strong>Sayacım değişti, ne yapmalıyım?</strong> Okuma eklerken "Sayaç değişti" seçeneğini kullan; eski sayacın son endeksini ve yeni sayacın ilk endeksini gir. Tüketim kaybolmaz.</p>
-<p><strong>Satın alımımı nasıl geri yüklerim?</strong> Aynı Apple Kimliğiyle Ayarlar → Pro → Satın Alımları Geri Yükle.</p>
-<p><strong>Aboneliğimi nasıl iptal ederim?</strong> iOS Ayarlar → adın → Abonelikler → Elektrik Limiti. Yenilemeden en az 24 saat önce iptal et.</p>
-<p><strong>Verilerim nerede?</strong> Yalnızca cihazında. Ayrıntılar için <a href="/elektrik-limiti/privacy/#tr">Gizlilik Politikası</a>.</p>
-<p><strong>Uygulama olmadan hesaplayabilir miyim?</strong> Evet: <a href="/elektrik-limiti/">ücretsiz web hesaplayıcı</a>.</p>
+<h2>Limit ve hesap</h2>
+<h3>Limit değerleri nereden geliyor?</h3>
+<p>Mesken için 2026'da 4.000 kWh (EPDK Kurul Kararı 13912, Resmî Gazete 31.10.2025), 2027'de 3.000 kWh (EPDK Kurul Kararı 15005, Resmî Gazete 31.10.2026). Başlangıç tarihi kuralı Son Kaynak Tedarik Tarifesinin Düzenlenmesi Hakkında Tebliğ m.8(3)'e dayanır. Uygulamada "Kural ve kaynak" ekranında bağlantılar var.</p>
+<h3>Yüksek tarife hangi tarihte başlar?</h3>
+<p>Limitin aşıldığı ayı izleyen üçüncü ayın ilk günü (ör. Mayıs → 1 Ağustos). Daha önce yüksek tarifeye geçmiş abonelerde yeni aşımda hemen başlar.</p>
+<h3>2026 tüketimim neden 2027 için de sayılıyor?</h3>
+<p>EPDK, 2027 limitinde bir önceki yılın tüketimine de bakıyor. Uygulama iki yılı birlikte hesaplar. Ayrıntı ve tarihler: <a href="/elektrik-limiti/2026-tuketimi-2027-limiti/">2026 tüketimin 2027'yi etkiler mi?</a></p>
+<h3>Hesap kesin mi?</h3>
+<p>Hayır, tahminidir ve bilgilendirme amaçlıdır. Hesap senin girdiğin okumalara dayanır; fatura dönemleri takvim aylarıyla örtüşmeyebilir. Kesin tespiti dağıtım şirketin yapar.</p>
+<h3>Uygulama EPDK'nın ya da dağıtım şirketimin mi?</h3>
+<p>Hayır. Elektrik Limiti; EPDK'nın, Bakanlığın ya da bir dağıtım veya tedarik şirketinin uygulaması değildir ve onlarla bağlantısı yoktur.</p>
+<h2>Uygulamayı kullanma</h2>
+<h3>Sayacım değişti, ne yapmalıyım?</h3>
+<p>Okuma eklerken "Sayaç değişti" seçeneğini kullan; eski sayacın son endeksini ve yeni sayacın ilk endeksini gir. Tüketim kaybolmaz.</p>
+<h3>Uygulama yeni yıla geçmedi, ne yapmalıyım?</h3>
+<p>App Store'dan 1.0.2 sürümüne güncelle. Önceki sürüm arka planda açık kaldığında ekranda eski günü ya da eski yılı gösterebiliyordu.</p>
+<h3>Okumalarımı dışa aktarabilir miyim?</h3>
+<p>Evet, ücretsiz: Ayarlar → Veri → "CSV olarak dışa aktar".</p>
+<h3>Uygulama olmadan hesaplayabilir miyim?</h3>
+<p>Evet: <a href="/elektrik-limiti/">ücretsiz web hesaplayıcı</a>.</p>
+<h2>Satın alımlar ve veriler</h2>
+<h3>Ne ücretsiz, ne Pro?</h3>
+<p>Ücretsiz: limit takibi, bildirimler, küçük widget, paylaşım kartı ve CSV. Pro ile sınırsız sayaç, büyük widget'lar ve "Aşarsam ne kadar fazla öderim?" hesabı açılır.</p>
+<h3>Satın alımımı nasıl geri yüklerim?</h3>
+<p>Aynı Apple Hesabıyla Ayarlar → Pro → Satın Alımları Geri Yükle.</p>
+<h3>Aboneliğimi nasıl iptal ederim?</h3>
+<p>iOS Ayarlar → adın → Abonelikler → Elektrik Limiti. Yenilemeden en az 24 saat önce iptal et.</p>
+<h3>Verilerim nerede?</h3>
+<p>Yalnızca cihazında. Ayrıntılar: <a href="/elektrik-limiti/privacy/#tr">Gizlilik Politikası</a>.</p>
 </section>
 
 <section class="doc-section" id="en" lang="en">
 <h1>Electricity Limit — Support</h1>
 <p>Questions, bugs or suggestions: <a href="mailto:destek@wecodefuture.net">destek@wecodefuture.net</a>. We usually reply within 2 business days.</p>
-<h2>Frequently asked questions</h2>
-<p><strong>Where do the limit values come from?</strong> For Türkiye's residential group: 4,000 kWh in 2026 (EPDK decision 13912, Resmî Gazete 31.10.2025) and 3,000 kWh in 2027 (EPDK decision 15005, Resmî Gazete 31.10.2026). The start-date rule is from the SKTT Communiqué, Art. 8(3). Links are on the "Rule and source" screen in the app.</p>
-<p><strong>Is the result exact?</strong> No. It is an estimate for information only, based on the readings you enter. Your distributor makes the final determination.</p>
-<p><strong>Can I use my own yearly limit?</strong> Yes. Choose "My own yearly limit" in Settings; the Türkiye tariff rule is then not shown.</p>
-<p><strong>Is the app made by EPDK or my distributor?</strong> No. Electricity Limit is not an app of EPDK, any ministry, or any electricity distributor or supplier, and is not affiliated with them.</p>
-<p><strong>How do I restore my purchase?</strong> Settings → Pro → Restore Purchases, with the same Apple ID.</p>
-<p><strong>How do I cancel my subscription?</strong> iOS Settings → your name → Subscriptions → Electricity Limit. Cancel at least 24 hours before renewal.</p>
-<p><strong>Where is my data?</strong> Only on your device. See the <a href="/elektrik-limiti/privacy/#en">Privacy Policy</a>.</p>
+<h2>Limit and calculation</h2>
+<h3>Where do the limit values come from?</h3>
+<p>For Türkiye's residential group: 4,000 kWh in 2026 (EPDK decision 13912, Resmî Gazete 31.10.2025) and 3,000 kWh in 2027 (EPDK decision 15005, Resmî Gazete 31.10.2026). The start-date rule is from the SKTT Communiqué, Art. 8(3). Links are on the "Rule and source" screen in the app.</p>
+<h3>Is the result exact?</h3>
+<p>No. It is an estimate for information only, based on the readings you enter. Your distributor makes the final determination.</p>
+<h3>Can I use my own yearly limit?</h3>
+<p>Yes. Choose "My own yearly limit" in Settings; the Türkiye tariff rule is then not shown.</p>
+<h3>Is the app made by EPDK or my distributor?</h3>
+<p>No. Electricity Limit is not an app of EPDK, any ministry, or any electricity distributor or supplier, and is not affiliated with them.</p>
+<h2>Using the app</h2>
+<h3>My meter was replaced. What now?</h3>
+<p>Choose "Meter changed" when you add a reading and enter the last index of the old meter and the first index of the new one. No use is lost.</p>
+<h3>The app did not move to the new year. What now?</h3>
+<p>Update to version 1.0.2 in the App Store. The version before could show the previous day or year when it stayed open in the background.</p>
+<h3>Can I export my readings?</h3>
+<p>Yes, for free: Settings → Data → "Export CSV".</p>
+<h2>Purchases and data</h2>
+<h3>What is free and what is Pro?</h3>
+<p>Free: limit tracking, reminders, the small widget, the share card and CSV export. Pro adds unlimited meters, larger widgets and the "How much more would I pay?" estimate for Türkiye.</p>
+<h3>How do I restore my purchase?</h3>
+<p>Settings → Pro → Restore Purchases, with the same Apple Account.</p>
+<h3>How do I cancel my subscription?</h3>
+<p>iOS Settings → your name → Subscriptions → Electricity Limit. Cancel at least 24 hours before renewal.</p>
+<h3>Where is my data?</h3>
+<p>Only on your device. See the <a href="/elektrik-limiti/privacy/#en">Privacy Policy</a>.</p>
 </section>
 </main>
 
 <footer class="site-footer">
 <div class="wrap">
+<nav class="foot-links" aria-label="Elektrik Limiti · Electricity Limit"><a href="/elektrik-limiti/">Elektrik Limiti</a><a href="/elektrik-limiti/privacy/#tr">Gizlilik</a><a href="/elektrik-limiti/en/">Electricity Limit</a><a href="/elektrik-limiti/privacy/#en">Privacy</a></nav>
 <span>We Code Future, Cumhur Çetinkaya'nın bağımsız geliştirici olarak kullandığı stüdyo adıdır. / We Code Future is the studio name of independent developer Cumhur Çetinkaya. © 2026</span>
 <a class="mono" href="mailto:destek@wecodefuture.net">destek@wecodefuture.net</a>
 </div>

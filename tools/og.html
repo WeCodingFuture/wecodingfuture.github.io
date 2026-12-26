@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>OG source</title>
-<!-- Source for the 1200x630 share images in /assets/img. Render: tools/README.md -->
-<link rel="stylesheet" href="/style.css?v=4">
+<!-- Source for the 1200x630 share images in /assets/img. Render with headless Chrome at 1200x630, e.g. --screenshot=og.png http://localhost:8811/tools/og.html?v=tr -->
+<link rel="stylesheet" href="/style.css?v=5">
 <style>
 html,body{margin:0;width:1200px;height:630px;overflow:hidden}
 .og{width:1200px;height:630px;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 88% 12%,rgba(124,242,196,.14),transparent 45%),var(--bg);border-bottom:6px solid var(--accent)}
@@ -15,6 +15,16 @@ html,body{margin:0;width:1200px;height:630px;overflow:hidden}
 .og .app{display:flex;align-items:center;gap:36px}
 .og .app img{width:180px;height:180px;border-radius:40px}
 .og .app p{margin:14px 0 0;font-size:30px;line-height:1.4;color:var(--muted);max-width:760px}
+.og.home{padding:56px 0 0 72px;display:grid;grid-template-columns:404px 1fr;gap:30px}
+.og.home .left{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:56px}
+.og.home h1{font-size:55px;line-height:1.04}
+.og.home h1 span{display:block}
+.og.home .foot{font-size:21px}
+.og.home .cols{display:flex;gap:14px;align-items:flex-end;margin:-56px 24px -6px 0}
+.og.home .pillar,.og.home .pillar:nth-child(n){flex:1;min-width:0;height:350px;padding:16px 10px 0;border-radius:26px 26px 0 0}
+.og.home .pillar:nth-child(2){height:310px}.og.home .pillar:nth-child(3){height:385px}
+.og.home .pillar-name img{width:46px;height:46px}
+.og.home .phone{--w:138px;animation:none!important;align-self:flex-start}
 </style>
 </head>
 <body>
@@ -27,8 +37,15 @@ const V = {
   kiradefteri: {eyebrow: '● YAYINDA · App Store', body: '<div class="app"><img src="/assets/img/kiradefteri-icon.png" alt=""><div><h1>Kira Defteri</h1><p>TBK 344\'e göre kira artış üst sınırı hesaplama ve kira takibi.</p></div></div>'},
   clinical: {eyebrow: '// supervised hours', body: '<div class="app"><img src="/assets/img/clinical-hours-log-icon.png" alt=""><div><h1>Clinical Hours Log</h1><p>Hours by license, a finish date calculator and a free log template.</p></div></div>'}
 };
+const cols = (l) => '<div class="cols">' + [['t-kira','kiradefteri','kd-lease'],['t-elektrik','elektrik-limiti','el-limit'],['t-klinik','clinical-hours-log','chl-home'],['t-medya','medya-patronu','mp-desk']]
+  .map(([t, icon, shot]) => `<div class="pillar ${t}"><span class="pillar-name"><img src="/assets/img/${icon}-icon.png" alt=""></span><div class="phone"><img src="/assets/img/${shot}-${l}.webp" alt=""></div></div>`).join('') + '</div>';
 const v = V[new URLSearchParams(location.search).get('v') || 'tr'];
-document.getElementById('og').innerHTML =
+const q = new URLSearchParams(location.search).get('v') || 'tr';
+if (q === 'tr' || q === 'en') { // home pages: headline on the left, the four apps on the right
+  document.getElementById('og').className = 'og home';
+  document.getElementById('og').innerHTML = '<div class="left"><div class="brand">' + LOGO + 'we code future</div>' + v.body.replace('<br>', '') +
+    '<div class="foot"><span class="accent">wecodefuture.net</span></div></div>' + cols(q);
+} else document.getElementById('og').innerHTML =
   '<div class="brand">' + LOGO + 'we code future</div>' + v.body +
   '<div class="foot"><span class="accent">' + v.eyebrow + '</span><span>wecodefuture.net</span></div>';
 </script>

@@ -3,16 +3,26 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinical Hours Log Support · Klinik Saat Defteri Destek</title>
+<meta name="description" content="Help with Clinical Hours Log: presets, repeating a week, saving to two logs, importing a spreadsheet, backup, iCloud sync and purchases..">
 <meta name="theme-color" content="#0A0E13">
 <link rel="canonical" href="https://wecodefuture.net/clinical-hours-log/support/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="We Code Future">
+<meta property="og:url" content="https://wecodefuture.net/clinical-hours-log/support/">
+<meta property="og:title" content="Clinical Hours Log Support · Klinik Saat Defteri Destek">
+<meta property="og:description" content="Help with Clinical Hours Log: presets, repeating a week, saving to two logs, importing a spreadsheet, backup, iCloud sync and purchases..">
+<meta property="og:image" content="https://wecodefuture.net/assets/img/og-clinical-hours-log.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/clinical-hours-log/guides.css?v=3">
 </head>
-<body>
+<body class="t-klinik">
 <header class="wrap site-header">
-<a class="brand" href="/">
+<a class="brand" href="/en/">
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="none" stroke="#7CF2C4" stroke-width="2"/><path d="M10 10l-4 5 4 5M20 10l4 5-4 5" stroke="#7CF2C4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="15" r="2" fill="#7CF2C4"/></svg>
 we code future</a>
 <nav class="nav" aria-label="Language / Dil">
@@ -22,44 +32,86 @@ we code future</a>
 </header>
 
 <main class="doc">
+<p class="trail mono"><a href="/clinical-hours-log/" lang="en">Clinical Hours Log</a> / <a href="/clinical-hours-log/tr/" lang="tr">Klinik Saat Defteri</a></p>
 
 <section class="doc-section" id="en" lang="en">
 <h1>Clinical Hours Log — Support</h1>
 <p>Questions, bugs or suggestions: <a href="mailto:destek@wecodefuture.net">destek@wecodefuture.net</a>. We usually reply within 2 business days. Please do not send client information.</p>
-<h2>Frequently asked questions</h2>
-<p><strong>Will my board accept the PDF or the signature?</strong> We can't promise that. The signed PDF is for your records. Use your board's official forms and confirm the requirements with your board.</p>
-<p><strong>Is the app made by a licensing board?</strong> No. Clinical Hours Log is not affiliated with or endorsed by any licensing board, professional association or accrediting body.</p>
-<p><strong>Where do the rules come from?</strong> From publicly posted board sources. Settings → "Rules and sources" shows the links and the date each preset was last checked.</p>
-<p><strong>My state or country is not listed.</strong> Choose the general mode and set your own categories and hour goals.</p>
-<p><strong>What happens after 40 free entries?</strong> Only new logging locks. You can still view, edit and export everything as CSV.</p>
-<p><strong>Can I bring hours from a spreadsheet or another app?</strong> Yes. Save your hours as a CSV file and import it in the app. Match the columns, check the preview, and undo it if something looks wrong.</p>
-<p><strong>How do I move to a new iPhone?</strong> Save a backup file in the app's settings, then restore it on the new iPhone.</p>
-<p><strong>How do I see my hours on both iPhone and iPad?</strong> From version 1.1, turn on iCloud sync in Settings on both devices (Premium) and reopen the app. Both need the same Apple account. Your hours go to your own iCloud, which we cannot access.</p>
-<p><strong>How do I restore my purchase?</strong> Settings → Restore purchases, with the same Apple Account.</p>
-<p><strong>How do I cancel my subscription?</strong> iOS Settings → your name → Subscriptions → Clinical Hours Log. Cancel at least 24 hours before renewal.</p>
-<p><strong>Where is my data?</strong> Only on your device. See the <a href="/clinical-hours-log/privacy/#en">Privacy Policy</a>.</p>
+<h2>Logging hours</h2>
+<h3>How do I repeat last week?</h3>
+<p>From version 1.2: open Entries and tap the repeat button at the top. You see the sessions of the week before on the same weekdays. Uncheck what did not happen and tap Add. Nothing is saved before that, and sessions you already logged start unchecked.</p>
+<h3>Can I save the same hours to two logs?</h3>
+<p>Yes, from version 1.2, with a second profile (Premium). When you add an entry, turn on the other log under "Also log in" and pick its category. Each log gets its own entry, so you can edit or delete one without touching the other. Ask each board whether the same hours may count for both.</p>
+<h3>Can I bring hours from a spreadsheet or another app?</h3>
+<p>Yes. Save your hours as a CSV file and import it in the app. Match the columns, check the preview, and undo it if something looks wrong.</p>
+<h3>What happens after 40 free entries?</h3>
+<p>Only new logging locks. You can still view, edit and export everything as CSV.</p>
+<h2>Presets and rules</h2>
+<h3>Where do the rules come from?</h3>
+<p>From publicly posted board sources. Settings → "Rules and sources" shows the links and the date each preset was last checked.</p>
+<h3>I am an MFT Trainee in California. Which preset is mine?</h3>
+<p>"California MFT Trainee", from version 1.2. It reminds you when you go above the 750 or 1,300 hour maximum. After your degree, add an AMFT log and enter your trainee hours there as hours from before. <a href="/clinical-hours-log/california-amft-hours/#mft-trainee">How the trainee hours work</a>.</p>
+<h3>Is Minnesota covered?</h3>
+<p>Yes, from version 1.2, with presets for the LPC and the LPCC. See the <a href="/clinical-hours-log/minnesota-lpc-lpcc-hours/">Minnesota guide</a> for the time limits as well.</p>
+<h3>My state or country is not listed.</h3>
+<p>Choose the general mode and set your own categories and hour goals.</p>
+<h3>Will my board accept the PDF or the signature?</h3>
+<p>We can't promise that. The signed PDF is for your records. Use your board's official forms and confirm the requirements with your board.</p>
+<h3>Is the app made by a licensing board?</h3>
+<p>No. Clinical Hours Log is not affiliated with or endorsed by any licensing board, professional association or accrediting body.</p>
+<h2>Devices, data and purchases</h2>
+<h3>How do I move to a new iPhone?</h3>
+<p>Save a backup file in the app's settings, then restore it on the new iPhone.</p>
+<h3>How do I see my hours on both iPhone and iPad?</h3>
+<p>From version 1.1, turn on iCloud sync in Settings on both devices (Premium) and reopen the app. Both need the same Apple Account. Your hours go to your own iCloud, which we cannot access.</p>
+<h3>How do I restore my purchase?</h3>
+<p>Settings → Restore purchases, with the same Apple Account.</p>
+<h3>How do I cancel my subscription?</h3>
+<p>iOS Settings → your name → Subscriptions → Clinical Hours Log. Cancel at least 24 hours before renewal.</p>
+<h3>Where is my data?</h3>
+<p>On your device, and in your own iCloud if you turn on sync. We never receive it. See the <a href="/clinical-hours-log/privacy/#en">Privacy Policy</a>.</p>
 </section>
 
 <section class="doc-section" id="tr" lang="tr">
 <h1>Klinik Saat Defteri — Destek</h1>
 <p>Sorular, hatalar veya öneriler: <a href="mailto:destek@wecodefuture.net">destek@wecodefuture.net</a>. Genellikle 2 iş günü içinde yanıt veririz. Lütfen danışan bilgisi gönderme.</p>
-<h2>Sık sorulan sorular</h2>
-<p><strong>Kurulum PDF'i ya da imzayı kabul eder mi?</strong> Bunu garanti edemeyiz. İmzalı PDF kendi kayıtların içindir. Kurulunun resmî formlarını kullan ve gereklilikleri kurulundan doğrula.</p>
-<p><strong>Uygulama bir lisans kurulunun mu?</strong> Hayır. Klinik Saat Defteri'nin hiçbir lisans kurulu, meslek kuruluşu veya akreditasyon kurumuyla bağlantısı yoktur; onlar tarafından onaylanmamıştır.</p>
-<p><strong>Kurallar nereden geliyor?</strong> Kurulların herkese açık kaynaklarından. Ayarlar → "Kurallar ve kaynaklar" ekranında bağlantılar ve her ön ayarın son kontrol tarihi var.</p>
-<p><strong>Eyaletim veya ülkem listede yok.</strong> Genel modu seç; kendi kategorilerini ve saat hedeflerini belirle.</p>
-<p><strong>40 ücretsiz kayıttan sonra ne olur?</strong> Yalnızca yeni kayıt kilitlenir. Her şeyi görüntüleyebilir, düzenleyebilir ve CSV olarak dışa aktarabilirsin.</p>
-<p><strong>Tablodan ya da başka uygulamadan saat getirebilir miyim?</strong> Evet. Saatlerini CSV olarak kaydet ve uygulamada içe aktar. Sütunları eşle, önizlemeye bak; yanlışsa geri al.</p>
-<p><strong>Yeni iPhone'a nasıl geçerim?</strong> Uygulamanın ayarlarından yedek dosyası kaydet, yeni iPhone'unda geri yükle.</p>
-<p><strong>Saatlerimi hem iPhone'da hem iPad'de nasıl görürüm?</strong> 1.1 sürümünden itibaren iki cihazda da Ayarlar'dan iCloud eşitlemeyi aç (Premium) ve uygulamayı yeniden başlat. İki cihazda da aynı Apple hesabı olmalı. Saatlerin kendi iCloud'unda tutulur, biz erişemeyiz.</p>
-<p><strong>Satın alımımı nasıl geri yüklerim?</strong> Aynı Apple Hesabıyla Ayarlar → Satın alımları geri yükle.</p>
-<p><strong>Aboneliğimi nasıl iptal ederim?</strong> iOS Ayarlar → adın → Abonelikler → Klinik Saat Defteri. Yenilemeden en az 24 saat önce iptal et.</p>
-<p><strong>Verilerim nerede?</strong> Yalnızca cihazında. Ayrıntılar için <a href="/clinical-hours-log/privacy/#tr">Gizlilik Politikası</a>.</p>
+<h2>Saat kaydetme</h2>
+<h3>Geçen haftayı nasıl tekrarlarım?</h3>
+<p>1.2 sürümünden itibaren: Kayıtlar'ı aç, üstteki tekrar düğmesine dokun. Bir önceki haftanın seansları aynı günlerde listelenir. Yapılmayanların işaretini kaldır ve Ekle'ye dokun. O ana kadar hiçbir şey kaydedilmez; daha önce girdiğin seanslar işaretsiz gelir.</p>
+<h3>Aynı saatleri iki deftere kaydedebilir miyim?</h3>
+<p>Evet, 1.2 sürümünden itibaren, ikinci bir profille (Premium). Kayıt eklerken "Şuna da kaydet" bölümünde diğer defteri aç ve kategorisini seç. Her deftere ayrı kayıt eklenir; birini düzenlemek ya da silmek diğerini etkilemez. Aynı saatlerin ikisinde de sayılıp sayılmayacağını kurullara sor.</p>
+<h3>Tablodan ya da başka uygulamadan saat getirebilir miyim?</h3>
+<p>Evet. Saatlerini CSV olarak kaydet ve uygulamada içe aktar. Sütunları eşle, önizlemeye bak; yanlışsa geri al.</p>
+<h3>40 ücretsiz kayıttan sonra ne olur?</h3>
+<p>Yalnızca yeni kayıt kilitlenir. Her şeyi görüntüleyebilir, düzenleyebilir ve CSV olarak dışa aktarabilirsin.</p>
+<h2>Ön ayarlar ve kurallar</h2>
+<h3>Kurallar nereden geliyor?</h3>
+<p>Kurulların herkese açık kaynaklarından. Ayarlar → "Kurallar ve kaynaklar" ekranında bağlantılar ve her ön ayarın son kontrol tarihi var.</p>
+<h3>1.2 sürümünde hangi ön ayarlar eklendi?</h3>
+<p>California MFT Trainee (mezuniyet öncesi; 750 ve 1.300 saat üst sınırlarını aşınca hatırlatır) ile Minnesota LPC ve LPCC.</p>
+<h3>Eyaletim veya ülkem listede yok.</h3>
+<p>Genel modu seç; kendi kategorilerini ve saat hedeflerini belirle.</p>
+<h3>Kurulum PDF'i ya da imzayı kabul eder mi?</h3>
+<p>Bunu garanti edemeyiz. İmzalı PDF kendi kayıtların içindir. Kurulunun resmî formlarını kullan ve gereklilikleri kurulundan doğrula.</p>
+<h3>Uygulama bir lisans kurulunun mu?</h3>
+<p>Hayır. Klinik Saat Defteri'nin hiçbir lisans kurulu, meslek kuruluşu veya akreditasyon kurumuyla bağlantısı yoktur; onlar tarafından onaylanmamıştır.</p>
+<h2>Cihazlar, veriler ve satın alımlar</h2>
+<h3>Yeni iPhone'a nasıl geçerim?</h3>
+<p>Uygulamanın ayarlarından yedek dosyası kaydet, yeni iPhone'unda geri yükle.</p>
+<h3>Saatlerimi hem iPhone'da hem iPad'de nasıl görürüm?</h3>
+<p>1.1 sürümünden itibaren iki cihazda da Ayarlar'dan iCloud eşitlemeyi aç (Premium) ve uygulamayı yeniden başlat. İki cihazda da aynı Apple Hesabı olmalı. Saatlerin kendi iCloud'unda tutulur, biz erişemeyiz.</p>
+<h3>Satın alımımı nasıl geri yüklerim?</h3>
+<p>Aynı Apple Hesabıyla Ayarlar → Satın alımları geri yükle.</p>
+<h3>Aboneliğimi nasıl iptal ederim?</h3>
+<p>iOS Ayarlar → adın → Abonelikler → Klinik Saat Defteri. Yenilemeden en az 24 saat önce iptal et.</p>
+<h3>Verilerim nerede?</h3>
+<p>Cihazında; eşitlemeyi açarsan kendi iCloud'unda da. Bize hiç gelmez. Ayrıntılar: <a href="/clinical-hours-log/privacy/#tr">Gizlilik Politikası</a>.</p>
 </section>
 </main>
 
 <footer class="site-footer">
 <div class="wrap">
+<nav class="foot-links" aria-label="Klinik Saat Defteri · Clinical Hours Log"><a href="/clinical-hours-log/">Clinical Hours Log</a><a href="/clinical-hours-log/privacy/#en">Privacy</a><a href="/clinical-hours-log/tr/">Klinik Saat Defteri</a><a href="/clinical-hours-log/privacy/#tr">Gizlilik</a></nav>
 <span>We Code Future, Cumhur Çetinkaya'nın bağımsız geliştirici olarak kullandığı stüdyo adıdır. / We Code Future is the studio name of independent developer Cumhur Çetinkaya. © 2026</span>
 <a class="mono" href="mailto:destek@wecodefuture.net">destek@wecodefuture.net</a>
 </div>

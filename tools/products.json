@@ -1,5 +1,5 @@
 {
-  "_help": "Product log shown on / (tr) and /en/ (en). Order here = order on the page. Run `python3 tools/build.py` after editing. status: live | wip. Live products need slug, icon, appStoreId; wip entries need title and text, optional id and link {href, label}.",
+  "_help": "Product showcases on / (tr) and /en/ (en). Order here = order on the page. Run `python3 tools/build.py` after editing. status: live | wip. Live products need slug, icon, appStoreId, theme (t-* class in style.css), ct (App Store campaign), headline, text, facts, pillar (screenshot in the hero) and shots; every screenshot is a real app screen in the page's language (base name in assets/img, '-tr.webp' / '-en.webp' is added). wide: full-width block. wip entries need title and text, optional id and link {href, label}.",
   "products": [
     {
       "status": "live",
@@ -11,20 +11,8 @@
         "en": "Rent Ledger"
       },
       "text": {
-        "tr": "Kira artış üst sınırını TÜFE'ye göre hesaplar; sözleşmeler, ödemeler ve dekontlar tek yerde. Hesap yok, veriler cihazında.",
-        "en": "Calculates the rent-increase cap from Türkiye's CPI; leases, payments and receipts in one place. No account, your data stays on your device."
-      },
-      "tags": {
-        "tr": [
-          "iPhone",
-          "Türkçe · English",
-          "Her ay güncel oran"
-        ],
-        "en": [
-          "iPhone",
-          "Türkçe · English",
-          "Rates updated monthly"
-        ]
+        "tr": "TÜFE oranıyla üst sınırı gör, kira artış bildirimini PDF olarak hazırla, ödemeleri ay ay takip et.",
+        "en": "See the limit from Türkiye's CPI rate, turn it into a PDF notice and follow payments month by month."
       },
       "extraLinks": {
         "tr": [
@@ -33,7 +21,62 @@
             "label": "Kira artış hesaplama"
           }
         ]
-      }
+      },
+      "theme": "t-kira",
+      "ct": "web-kira-ana",
+      "wide": true,
+      "headline": {
+        "tr": "Yeni kira en fazla ne kadar?",
+        "en": "What is the most the rent can rise?"
+      },
+      "facts": {
+        "tr": [
+          "iPhone",
+          "Hesap yok, reklam yok",
+          "Her ay güncel oran"
+        ],
+        "en": [
+          "iPhone",
+          "No account, no ads",
+          "Rates updated monthly"
+        ]
+      },
+      "pillar": {
+        "file": "kd-lease",
+        "kind": "phone",
+        "alt": {
+          "tr": "Kira Defteri: Kadıköy 2+1 sözleşmesi ve aylık ödemeler",
+          "en": "Rent Ledger: a lease with its monthly payments"
+        }
+      },
+      "shots": [
+        {
+          "file": "kd-lease",
+          "kind": "phone",
+          "alt": {
+            "tr": "Sözleşme ekranı: güncel kira ve ay ay ödemeler",
+            "en": "Lease screen: current rent and payments month by month"
+          }
+        },
+        {
+          "file": "kd-result",
+          "kind": "card",
+          "size": {
+            "tr": [
+              840,
+              1042
+            ],
+            "en": [
+              840,
+              1004
+            ]
+          },
+          "alt": {
+            "tr": "Hesap sonucu: TBK 344'e göre yeni kira üst sınırı",
+            "en": "Result card: the maximum new rent under TBK 344"
+          }
+        }
+      ]
     },
     {
       "status": "live",
@@ -45,25 +88,47 @@
         "en": "Electricity Limit"
       },
       "text": {
-        "tr": "2027 limiti 3.000 kWh ve 2026 tüketimin de sayılıyor. Ne kadarı doldu, hangi ay aşarsın, yüksek tarife hangi gün başlar? Web hesaplayıcı da ücretsiz.",
-        "en": "Türkiye's 2027 limit is 3,000 kWh, and 2026 use counts. See what is used, when you'd pass it and when the higher tariff would start."
-      },
-      "tags": {
-        "tr": [
-          "iPhone",
-          "Türkçe · English",
-          "Hesap yok"
-        ],
-        "en": [
-          "iPhone",
-          "Türkçe · English",
-          "No account"
-        ]
+        "tr": "2027 mesken limiti 3.000 kWh ve 2026 tüketimin de sayılıyor. Hangi ay aşarsın, yüksek tarife hangi gün başlar, gör.",
+        "en": "Türkiye's home limit for 2027 is 3,000 kWh, and 2026 use counts. See the month you would pass it and the day the higher tariff starts."
       },
       "path": {
         "tr": "/elektrik-limiti/",
         "en": "/elektrik-limiti/en/"
-      }
+      },
+      "theme": "t-elektrik",
+      "ct": "web-elektrik-ana",
+      "headline": {
+        "tr": "3.000 kWh'nin neresindesin?",
+        "en": "How much of 3,000 kWh is left?"
+      },
+      "facts": {
+        "tr": [
+          "iPhone",
+          "Hesap yok, reklam yok"
+        ],
+        "en": [
+          "iPhone",
+          "No account, no ads"
+        ]
+      },
+      "pillar": {
+        "file": "el-limit",
+        "kind": "phone",
+        "alt": {
+          "tr": "Elektrik Limiti: yıllık limitin yüzde 47'si doldu",
+          "en": "Electricity Limit: 47 percent of the yearly limit used"
+        }
+      },
+      "shots": [
+        {
+          "file": "el-limit",
+          "kind": "phone",
+          "alt": {
+            "tr": "Limit ekranı: dolum halkası, kalan kWh ve tahmini aşım ayı",
+            "en": "Limit screen: usage ring, kWh left and the estimated pass month"
+          }
+        }
+      ]
     },
     {
       "status": "live",
@@ -75,25 +140,47 @@
         "en": "Clinical Hours Log"
       },
       "text": {
-        "tr": "ABD'de lisans öncesi terapistler için süpervizyon saati kaydı ve tahmini bitiş tarihi.",
-        "en": "Supervised hours and an estimated finish date for pre-licensed counselors in the US."
-      },
-      "tags": {
-        "tr": [
-          "iPhone",
-          "Türkçe · English",
-          "Hesap yok"
-        ],
-        "en": [
-          "iPhone",
-          "Türkçe · English",
-          "No account"
-        ]
+        "tr": "Seansı üç dokunuşla kaydet, tahmini bitişi gör, süpervizörüne ekranda imzalat.",
+        "en": "Log a session in three taps, see an estimated finish date and get your supervisor's signature on screen."
       },
       "path": {
         "tr": "/clinical-hours-log/tr/",
         "en": "/clinical-hours-log/"
-      }
+      },
+      "theme": "t-klinik",
+      "ct": "web-klinik-ana",
+      "headline": {
+        "tr": "Süpervizyon saatlerin, tek bakışta",
+        "en": "Supervised hours, at a glance"
+      },
+      "facts": {
+        "tr": [
+          "iPhone ve iPad",
+          "Hesap yok, danışan adı yok"
+        ],
+        "en": [
+          "iPhone and iPad",
+          "No account, no client names"
+        ]
+      },
+      "pillar": {
+        "file": "chl-home",
+        "kind": "phone",
+        "alt": {
+          "tr": "Klinik Saat Defteri: 3.000 saat hedefinde ilerleme",
+          "en": "Clinical Hours Log: progress toward 3,000 hours"
+        }
+      },
+      "shots": [
+        {
+          "file": "chl-home",
+          "kind": "phone",
+          "alt": {
+            "tr": "Ana ekran: kaydedilen saatler, tahmini bitiş ve kategoriler",
+            "en": "Home screen: logged hours, estimated finish and categories"
+          }
+        }
+      ]
     },
     {
       "status": "live",
@@ -105,25 +192,66 @@
         "en": "Media Boss"
       },
       "text": {
-        "tr": "Kasaba gazetesinden radyoya, oradan televizyona: manşeti sen seç, zarfı sen geri çevir. İlk oyunumuz.",
-        "en": "From a small-town paper to radio and television: you pick the headline, you turn down the envelope. Our first game."
-      },
-      "tags": {
-        "tr": [
-          "Oyun",
-          "Ücretsiz",
-          "iPhone · iPad"
-        ],
-        "en": [
-          "Game",
-          "Free",
-          "iPhone · iPad"
-        ]
+        "tr": "Kasaba gazetesiyle başla, radyo ve televizyon kur, 81 ile yayıl. Haber dünyasıyla dalga geçen bir işletme oyunu.",
+        "en": "Start with a small-town paper, add radio and television, spread across 81 provinces. A tycoon game that laughs at the news business."
       },
       "path": {
         "tr": "/medya-patronu/",
         "en": "/medya-patronu/en/"
-      }
+      },
+      "theme": "t-medya",
+      "ct": "web-medya-ana",
+      "wide": true,
+      "headline": {
+        "tr": "Manşet senin. Zarf da.",
+        "en": "Your headline. Your envelope."
+      },
+      "facts": {
+        "tr": [
+          "Oyun",
+          "Ücretsiz",
+          "iPhone ve iPad"
+        ],
+        "en": [
+          "Game",
+          "Free",
+          "iPhone and iPad"
+        ]
+      },
+      "pillar": {
+        "file": "mp-desk",
+        "kind": "phone",
+        "alt": {
+          "tr": "Medya Patronu: birinci sayfa masası",
+          "en": "Media Boss: the front page desk"
+        }
+      },
+      "shots": [
+        {
+          "file": "mp-desk",
+          "kind": "phone",
+          "alt": {
+            "tr": "Gazete ekranı: birinci sayfa ve baskı adedi",
+            "en": "Paper screen: front page and print run"
+          }
+        },
+        {
+          "file": "mp-envelope",
+          "kind": "phone",
+          "alt": {
+            "tr": "Rüşvet zarfı: kabul et, reddet, pazarlık yap ya da gizlice kaydet",
+            "en": "Bribe envelope: take it, refuse, haggle or secretly record"
+          }
+        },
+        {
+          "file": "mp-radio",
+          "kind": "phone",
+          "alt": {
+            "tr": "Canlı radyo: BİP düğmesi",
+            "en": "Live radio: the BEEP button"
+          }
+        }
+      ]
     }
   ]
 }

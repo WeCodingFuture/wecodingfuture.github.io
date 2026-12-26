@@ -29,7 +29,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wecodefuture.net/#studio", "name": "We Code Future", "url": "https://wecodefuture.net/", "logo": "https://wecodefuture.net/apple-touch-icon.png", "email": "destek@wecodefuture.net", "founder": {"@type": "Person", "name": "Cumhur Çetinkaya"}}, {"@type": "WebSite", "name": "We Code Future", "url": "https://wecodefuture.net/", "inLanguage": "tr", "publisher": {"@id": "https://wecodefuture.net/#studio"}}]}</script>
 </head>
 <body>
 
@@ -37,11 +38,13 @@
 <a class="brand" href="/">
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="none" stroke="#7CF2C4" stroke-width="2"/><path d="M10 10l-4 5 4 5M20 10l4 5-4 5" stroke="#7CF2C4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="15" r="2" fill="#7CF2C4"/></svg>
 we code future</a>
-<nav class="nav" aria-label="Ana menü">
+<button class="menu-btn" type="button" popovertarget="menu" aria-label="Menüyü aç"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h16M3 15h16"/></svg></button>
+<nav class="nav" id="menu" popover aria-label="Ana menü" onclick="this.hidePopover&&this.hidePopover()">
 <a href="#urunler">/ürünler</a>
+<a href="#araclar">/araçlar</a>
 <a href="#ilkeler">/ilkeler</a>
 <a href="mailto:destek@wecodefuture.net">/iletişim</a>
-<a class="lang-btn" href="/en/" hreflang="en" lang="en">EN</a>
+<a class="lang-btn" href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
 </nav>
 </header>
 
@@ -49,89 +52,131 @@ we code future</a>
 <section class="wrap hero">
 <span class="eyebrow">// bağımsız iPhone stüdyosu</span>
 <h1>Geleceği kodluyoruz. <span>Her seferinde tek bir uygulama.</span></h1>
+<div>
 <p class="lead">Gerçek bir problemi çözen iPhone uygulamaları ve kısa molalar için oyunlar tasarlıyor, geliştiriyor ve yayınlıyoruz.</p>
 <div class="actions">
 <a class="btn btn-primary" href="#urunler">Ürünleri keşfet</a>
 <a class="btn btn-ghost" href="mailto:destek@wecodefuture.net">Bize yazın</a>
 </div>
+</div>
 </section>
+
+<!-- Pillars and products are generated from tools/products.json by tools/build.py; do not edit by hand. -->
+<div class="wrap pillars">
+<!-- pillars:start -->
+<a class="pillar t-kira" href="#kiradefteri">
+<span class="pillar-name"><img src="/assets/img/kiradefteri-icon.png" width="40" height="40" alt="">Kira Defteri</span>
+<div class="phone"><img src="/assets/img/kd-lease-tr.webp" width="720" height="1463" decoding="async" alt="Kira Defteri: Kadıköy 2+1 sözleşmesi ve aylık ödemeler"></div>
+</a>
+<a class="pillar t-elektrik" href="#elektrik-limiti">
+<span class="pillar-name"><img src="/assets/img/elektrik-limiti-icon.png" width="40" height="40" alt="">Elektrik Limiti</span>
+<div class="phone"><img src="/assets/img/el-limit-tr.webp" width="720" height="1564" decoding="async" alt="Elektrik Limiti: yıllık limitin yüzde 47&#x27;si doldu"></div>
+</a>
+<a class="pillar t-klinik" href="#clinical-hours-log">
+<span class="pillar-name"><img src="/assets/img/clinical-hours-log-icon.png" width="40" height="40" alt="">Klinik Saat Defteri</span>
+<div class="phone"><img src="/assets/img/chl-home-tr.webp" width="720" height="1565" decoding="async" alt="Klinik Saat Defteri: 3.000 saat hedefinde ilerleme"></div>
+</a>
+<a class="pillar t-medya" href="#medya-patronu">
+<span class="pillar-name"><img src="/assets/img/medya-patronu-icon.png" width="40" height="40" alt="">Medya Patronu</span>
+<div class="phone"><img src="/assets/img/mp-desk-tr.webp" width="720" height="1566" decoding="async" alt="Medya Patronu: birinci sayfa masası"></div>
+</a>
+<!-- pillars:end -->
+</div>
 
 <section id="urunler" class="wrap products">
 <div class="section-head">
 <h2>Ürün günlüğü</h2>
-<span class="count">4 kayıt</span>
+<span class="count">4 ürün</span>
 </div>
-<!-- Generated from tools/products.json by tools/build.py; do not edit by hand. -->
+<div class="shows">
 <!-- products:start -->
-<article class="product" id="kiradefteri">
-<span class="idx">01</span>
-<img class="product-icon" src="/assets/img/kiradefteri-icon.png" width="96" height="96" alt="">
-<div class="product-body">
-<div class="product-title"><h3>Kira Defteri</h3><span class="status status-live">● YAYINDA</span></div>
-<p>Kira artış üst sınırını TÜFE&#x27;ye göre hesaplar; sözleşmeler, ödemeler ve dekontlar tek yerde. Hesap yok, veriler cihazında.</p>
-<div class="tags"><span>iPhone</span><span>Türkçe · English</span><span>Her ay güncel oran</span></div>
+<article class="show show-wide t-kira" id="kiradefteri">
+<div class="show-text">
+<div class="show-name"><img src="/assets/img/kiradefteri-icon.png" width="52" height="52" loading="lazy" alt="">Kira Defteri</div>
+<h3>Yeni kira en fazla ne kadar?</h3>
+<p>TÜFE oranıyla üst sınırı gör, kira artış bildirimini PDF olarak hazırla, ödemeleri ay ay takip et.</p>
+<ul class="facts"><li>iPhone</li><li>Hesap yok, reklam yok</li><li>Her ay güncel oran</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6838456455?pt=129851323&amp;ct=web-kira-ana&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>App Store'dan indir</a>
+<div class="show-links"><a href="/kiradefteri/#tr">Tanıtım</a><a href="/kira-artis-hesaplama/">Kira artış hesaplama</a><a href="/kiradefteri/support/#tr">Destek</a><a href="/kiradefteri/privacy/#tr">Gizlilik</a></div>
 </div>
-<div class="product-cta">
-<a class="btn btn-light" href="https://apps.apple.com/app/id6838456455">App Store'dan indir</a>
-<div class="product-links"><a href="/kiradefteri/">Tanıtım</a><a href="/kiradefteri/support/#tr">Destek</a><a href="/kiradefteri/privacy/#tr">Gizlilik</a><a href="/kira-artis-hesaplama/">Kira artış hesaplama</a></div>
-</div>
-</article>
-
-<article class="product" id="elektrik-limiti">
-<span class="idx">02</span>
-<img class="product-icon" src="/assets/img/elektrik-limiti-icon.png" width="96" height="96" alt="">
-<div class="product-body">
-<div class="product-title"><h3>Elektrik Limiti</h3><span class="status status-live">● YAYINDA</span></div>
-<p>2027 limiti 3.000 kWh ve 2026 tüketimin de sayılıyor. Ne kadarı doldu, hangi ay aşarsın, yüksek tarife hangi gün başlar? Web hesaplayıcı da ücretsiz.</p>
-<div class="tags"><span>iPhone</span><span>Türkçe · English</span><span>Hesap yok</span></div>
-</div>
-<div class="product-cta">
-<a class="btn btn-light" href="https://apps.apple.com/app/id6839972006">App Store'dan indir</a>
-<div class="product-links"><a href="/elektrik-limiti/">Tanıtım</a><a href="/elektrik-limiti/support/#tr">Destek</a><a href="/elektrik-limiti/privacy/#tr">Gizlilik</a></div>
+<div class="show-shots">
+<div class="phone"><img src="/assets/img/kd-lease-tr.webp" width="720" height="1463" loading="lazy" decoding="async" alt="Sözleşme ekranı: güncel kira ve ay ay ödemeler"></div>
+<img src="/assets/img/kd-result-tr.webp" width="840" height="1042" loading="lazy" decoding="async" alt="Hesap sonucu: TBK 344&#x27;e göre yeni kira üst sınırı" class="card-shot">
 </div>
 </article>
 
-<article class="product" id="clinical-hours-log">
-<span class="idx">03</span>
-<img class="product-icon" src="/assets/img/clinical-hours-log-icon.png" width="96" height="96" alt="">
-<div class="product-body">
-<div class="product-title"><h3>Klinik Saat Defteri</h3><span class="status status-live">● YAYINDA</span></div>
-<p>ABD&#x27;de lisans öncesi terapistler için süpervizyon saati kaydı ve tahmini bitiş tarihi.</p>
-<div class="tags"><span>iPhone</span><span>Türkçe · English</span><span>Hesap yok</span></div>
+<article class="show t-elektrik" id="elektrik-limiti">
+<div class="show-text">
+<div class="show-name"><img src="/assets/img/elektrik-limiti-icon.png" width="52" height="52" loading="lazy" alt="">Elektrik Limiti</div>
+<h3>3.000 kWh&#x27;nin neresindesin?</h3>
+<p>2027 mesken limiti 3.000 kWh ve 2026 tüketimin de sayılıyor. Hangi ay aşarsın, yüksek tarife hangi gün başlar, gör.</p>
+<ul class="facts"><li>iPhone</li><li>Hesap yok, reklam yok</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6839972006?pt=129851323&amp;ct=web-elektrik-ana&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>App Store'dan indir</a>
+<div class="show-links"><a href="/elektrik-limiti/">Tanıtım</a><a href="/elektrik-limiti/support/#tr">Destek</a><a href="/elektrik-limiti/privacy/#tr">Gizlilik</a></div>
 </div>
-<div class="product-cta">
-<a class="btn btn-light" href="https://apps.apple.com/app/id6842353155">App Store'dan indir</a>
-<div class="product-links"><a href="/clinical-hours-log/tr/">Tanıtım</a><a href="/clinical-hours-log/support/#tr">Destek</a><a href="/clinical-hours-log/privacy/#tr">Gizlilik</a></div>
+<div class="show-shots">
+<div class="phone"><img src="/assets/img/el-limit-tr.webp" width="720" height="1564" loading="lazy" decoding="async" alt="Limit ekranı: dolum halkası, kalan kWh ve tahmini aşım ayı"></div>
 </div>
 </article>
 
-<article class="product" id="medya-patronu">
-<span class="idx">04</span>
-<img class="product-icon" src="/assets/img/medya-patronu-icon.png" width="96" height="96" alt="">
-<div class="product-body">
-<div class="product-title"><h3>Medya Patronu</h3><span class="status status-live">● YAYINDA</span></div>
-<p>Kasaba gazetesinden radyoya, oradan televizyona: manşeti sen seç, zarfı sen geri çevir. İlk oyunumuz.</p>
-<div class="tags"><span>Oyun</span><span>Ücretsiz</span><span>iPhone · iPad</span></div>
+<article class="show t-klinik" id="clinical-hours-log">
+<div class="show-text">
+<div class="show-name"><img src="/assets/img/clinical-hours-log-icon.png" width="52" height="52" loading="lazy" alt="">Klinik Saat Defteri</div>
+<h3>Süpervizyon saatlerin, tek bakışta</h3>
+<p>Seansı üç dokunuşla kaydet, tahmini bitişi gör, süpervizörüne ekranda imzalat.</p>
+<ul class="facts"><li>iPhone ve iPad</li><li>Hesap yok, danışan adı yok</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6842353155?pt=129851323&amp;ct=web-klinik-ana&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>App Store'dan indir</a>
+<div class="show-links"><a href="/clinical-hours-log/tr/">Tanıtım</a><a href="/clinical-hours-log/support/#tr">Destek</a><a href="/clinical-hours-log/privacy/#tr">Gizlilik</a></div>
 </div>
-<div class="product-cta">
-<a class="btn btn-light" href="https://apps.apple.com/app/id6843190255">App Store'dan indir</a>
-<div class="product-links"><a href="/medya-patronu/">Tanıtım</a><a href="/medya-patronu/support/#tr">Destek</a><a href="/medya-patronu/privacy/#tr">Gizlilik</a></div>
+<div class="show-shots">
+<div class="phone"><img src="/assets/img/chl-home-tr.webp" width="720" height="1565" loading="lazy" decoding="async" alt="Ana ekran: kaydedilen saatler, tahmini bitiş ve kategoriler"></div>
+</div>
+</article>
+
+<article class="show show-wide t-medya" id="medya-patronu">
+<div class="show-text">
+<div class="show-name"><img src="/assets/img/medya-patronu-icon.png" width="52" height="52" loading="lazy" alt="">Medya Patronu</div>
+<h3>Manşet senin. Zarf da.</h3>
+<p>Kasaba gazetesiyle başla, radyo ve televizyon kur, 81 ile yayıl. Haber dünyasıyla dalga geçen bir işletme oyunu.</p>
+<ul class="facts"><li>Oyun</li><li>Ücretsiz</li><li>iPhone ve iPad</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6843190255?pt=129851323&amp;ct=web-medya-ana&amp;mt=8"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9.5M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>App Store'dan indir</a>
+<div class="show-links"><a href="/medya-patronu/">Tanıtım</a><a href="/medya-patronu/support/#tr">Destek</a><a href="/medya-patronu/privacy/#tr">Gizlilik</a></div>
+</div>
+<div class="show-shots">
+<div class="phone"><img src="/assets/img/mp-desk-tr.webp" width="720" height="1566" loading="lazy" decoding="async" alt="Gazete ekranı: birinci sayfa ve baskı adedi"></div>
+<div class="phone"><img src="/assets/img/mp-envelope-tr.webp" width="720" height="1566" loading="lazy" decoding="async" alt="Rüşvet zarfı: kabul et, reddet, pazarlık yap ya da gizlice kaydet"></div>
+<div class="phone"><img src="/assets/img/mp-radio-tr.webp" width="720" height="1566" loading="lazy" decoding="async" alt="Canlı radyo: BİP düğmesi"></div>
 </div>
 </article>
 <!-- products:end -->
+</div>
+</section>
+
+<section id="araclar" class="wrap tools">
+<div class="section-head">
+<h2>Ücretsiz web araçları</h2>
+<span class="mono accent">İndirmeden, hesap açmadan</span>
+</div>
+<ul class="tool-list">
+<li><a href="/kira-artis-hesaplama/"><strong>Kira artış hesaplama</strong><span>Güncel TÜFE oranıyla yeni kira üst sınırı</span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a></li>
+<li><a href="/elektrik-limiti/"><strong>Elektrik limiti hesaplama</strong><span>Limitin ne kadarı doldu, hangi ay aşarsın</span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a></li>
+<li><a href="/clinical-hours-log/calculator/" hreflang="en"><strong>Süpervizyon saati hesaplama</strong><span>Kalan saate göre tahmini bitiş (İngilizce sayfa)</span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a></li>
+<li><a href="/clinical-hours-log/template/" hreflang="en"><strong>Süpervizyon saati şablonu</strong><span>Excel ve Google Sheets için (İngilizce sayfa)</span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a></li>
+</ul>
 </section>
 
 <section id="ilkeler" class="principles">
 <div class="wrap"><div class="principles-grid">
-<div class="principle"><span class="mono">ilke_01</span><h3>Tek iş, iyi yapılmış</h3><p>Her ürün tek bir probleme odaklanır. Gereksiz menü ve adım yok.</p></div>
-<div class="principle"><span class="mono">ilke_02</span><h3>Açık fiyat</h3><p>Koşullar açıkça yazılır; satın alımlar her zaman geri yüklenebilir.</p></div>
-<div class="principle"><span class="mono">ilke_03</span><h3>Verine saygı</h3><p>Her ürünün gizlilik sayfası ne topladığını açıkça söyler.</p></div>
+<div class="principle"><h3>Tek iş, iyi yapılmış</h3><p>Her ürün tek bir probleme odaklanır. Gereksiz menü ve adım yok.</p></div>
+<div class="principle"><h3>Açık fiyat</h3><p>Koşullar açıkça yazılır; abonelik ve kalıcı satın alımlar her zaman geri yüklenebilir.</p></div>
+<div class="principle"><h3>Verine saygı</h3><p>Her ürünün gizlilik sayfası ne topladığını açıkça söyler.</p></div>
 </div></div>
 </section>
 </main>
 
 <footer class="site-footer">
 <div class="wrap">
+<nav class="foot-links" aria-label="Ürünler"><a href="/kiradefteri/#tr">Kira Defteri</a><a href="/elektrik-limiti/">Elektrik Limiti</a><a href="/clinical-hours-log/tr/">Klinik Saat Defteri</a><a href="/medya-patronu/">Medya Patronu</a></nav>
 <span>We Code Future, Cumhur Çetinkaya'nın bağımsız geliştirici olarak kullandığı stüdyo adıdır. © 2026</span>
 <a class="mono" href="mailto:destek@wecodefuture.net">destek@wecodefuture.net</a>
 </div>

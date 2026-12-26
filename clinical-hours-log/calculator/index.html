@@ -2,47 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clinical hours calculator: when will you finish your supervised hours?</title>
-<meta name="description" content="Type your goal, your hours so far and your weekly pace to see an estimated finish date. Free, with no sign-up.">
+<title>Clinical hours calculator: estimate your finish date</title>
+<meta name="description" content="Type your goal, your hours so far and your weekly pace to see when you could finish your supervised hours. Free, with no sign-up.">
 <meta name="theme-color" content="#0A0E13">
 <meta name="apple-itunes-app" content="app-id=6842353155">
 <link rel="canonical" href="https://wecodefuture.net/clinical-hours-log/calculator/">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="We Code Future">
 <meta property="og:url" content="https://wecodefuture.net/clinical-hours-log/calculator/">
-<meta property="og:title" content="Clinical hours calculator: when will you finish your supervised hours?">
-<meta property="og:description" content="Type your goal, your hours so far and your weekly pace to see an estimated finish date. Free, with no sign-up.">
+<meta property="og:title" content="Clinical hours calculator: estimate your finish date">
+<meta property="og:description" content="Type your goal, your hours so far and your weekly pace to see when you could finish your supervised hours. Free, with no sign-up.">
 <meta property="og:image" content="https://wecodefuture.net/assets/img/og-clinical-hours-log.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=4">
-<link rel="stylesheet" href="/clinical-hours-log/guides.css?v=2">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Clinical Hours Log", "item": "https://wecodefuture.net/clinical-hours-log/"}, {"@type": "ListItem", "position": 2, "name": "Calculator", "item": "https://wecodefuture.net/clinical-hours-log/calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out when I will finish my hours?", "acceptedAnswer": {"@type": "Answer", "text": "Take the hours you still need and divide by the hours you log in a typical week. That gives the number of weeks left, before holidays and any minimum time your license sets."}}, {"@type": "Question", "name": "How many hours a week is realistic?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your caseload. Use the average of your last two months, because a single busy week makes the date look too early."}}]}]}</script>
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/clinical-hours-log/guides.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Clinical Hours Log", "item": "https://wecodefuture.net/clinical-hours-log/"}, {"@type": "ListItem", "position": 2, "name": "Calculator", "item": "https://wecodefuture.net/clinical-hours-log/calculator/"}]}, {"@type": "Article", "headline": "Clinical hours calculator: estimate your finish date", "description": "Type your goal, your hours so far and your weekly pace to see when you could finish your supervised hours. Free, with no sign-up.", "inLanguage": "en", "mainEntityOfPage": "https://wecodefuture.net/clinical-hours-log/calculator/", "image": "https://wecodefuture.net/assets/img/og-clinical-hours-log.png", "datePublished": "2026-12-03", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "We Code Future", "url": "https://wecodefuture.net/en/"}, "publisher": {"@type": "Organization", "name": "We Code Future", "url": "https://wecodefuture.net/en/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many hours a week is realistic?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your caseload. Use the average of your last two months, because a single busy week makes the date look too early."}}, {"@type": "Question", "name": "Does the calculator save my numbers?", "acceptedAnswer": {"@type": "Answer", "text": "No. It runs in your browser. Nothing is sent or stored, so note the date if you want to compare it later."}}]}]}</script>
 </head>
-<body>
+<body class="t-klinik">
 <header class="wrap site-header">
 <a class="brand" href="/en/">
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="none" stroke="#7CF2C4" stroke-width="2"/><path d="M10 10l-4 5 4 5M20 10l4 5-4 5" stroke="#7CF2C4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="15" r="2" fill="#7CF2C4"/></svg>
 we code future</a>
-<nav class="nav" aria-label="Guides"><a href="/clinical-hours-log/">/app</a><a href="/clinical-hours-log/hours/">/hours</a><a href="/clinical-hours-log/calculator/">/calculator</a><a href="/clinical-hours-log/template/">/template</a></nav>
+<button class="menu-btn" type="button" popovertarget="menu" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h16M3 15h16"/></svg></button>
+<nav class="nav" id="menu" popover aria-label="Guides"><a href="/clinical-hours-log/">/app</a><a href="/clinical-hours-log/hours/">/hours</a><a href="/clinical-hours-log/calculator/">/calculator</a><a href="/clinical-hours-log/template/">/template</a></nav>
 </header>
 
 <main class="doc">
 <p class="trail mono"><a href="/clinical-hours-log/">Clinical Hours Log</a></p>
-<section class="doc-section"><h1>Clinical hours calculator</h1><p>See when you could finish your supervised hours at your current pace.</p><form class="calc" data-weeks="0" data-months="0" onsubmit="return false">
+<section class="doc-section"><h1>Clinical hours calculator</h1><p class="answer">Subtract your hours so far from your goal and divide by what you log in a typical week. The result is the number of weeks left.</p><form class="calc" data-weeks="0" data-months="0" onsubmit="return false">
 <label>Hours you need<input id="c-total" type="number" min="1" value="3000" inputmode="decimal"></label>
 <label>Hours so far<input id="c-now" type="number" min="0" value="0" inputmode="decimal"></label>
 <label>Hours per week you log<input id="c-week" type="number" min="1" value="20" inputmode="decimal"></label>
 
 <output id="c-out" aria-live="polite"></output>
 </form>
-<p class="muted small">An estimate from the numbers you type. Nothing you type leaves this page.</p><p>Your license may also set a minimum time or a weekly limit. <a href="/clinical-hours-log/hours/">Check the hours for your license</a>.</p></section><section class="doc-section"><h2>Keep the count on your iPhone</h2><p>Clinical Hours Log updates this date for you, based on your last 8 weeks.</p><p><a class="btn btn-primary" href="https://apps.apple.com/app/id6842353155?ct=guide-calc">Download on the App Store</a></p></section><section class="doc-section"><h2>Common questions</h2><h3>How do I work out when I will finish my hours?</h3><p>Take the hours you still need and divide by the hours you log in a typical week. That gives the number of weeks left, before holidays and any minimum time your license sets.</p><h3>How many hours a week is realistic?</h3><p>It depends on your caseload. Use the average of your last two months, because a single busy week makes the date look too early.</p></section>
+<p class="muted small">An estimate from the numbers you type. Nothing you type leaves this page.</p><p>Your license may also set a minimum time or a weekly limit. <a href="/clinical-hours-log/hours/">Check the hours for your license</a>.</p></section>
+<section class="doc-section"><h2>What 3,000 hours look like</h2><p>At a steady pace, with every hour counting and no breaks:</p><div class="scroll"><table class="grid"><thead><tr><th scope="col">You log each week</th><th scope="col">You finish after</th></tr></thead><tbody><tr><th scope="row">15 hours</th><td>200 weeks, about 3 years 10 months</td></tr><tr><th scope="row">20 hours</th><td>150 weeks, about 2 years 11 months</td></tr><tr><th scope="row">25 hours</th><td>120 weeks, about 2 years 4 months</td></tr><tr><th scope="row">30 hours</th><td>100 weeks, about 23 months</td></tr><tr><th scope="row">40 hours</th><td>75 weeks, about 17 months</td></tr></tbody></table></div><p>Holidays, sick weeks and cancelled sessions all move the date. If you take four weeks off a year, plan for about 8 percent more time.</p></section>
+<section class="doc-section"><h2>Three things that push the date back</h2><ul><li><strong>Direct hours run behind.</strong> Paperwork is easy to collect, client hours are not. Check both totals.</li><li><strong>A minimum time.</strong> Some licenses ask for 18 months, two years or 104 supervised weeks, however fast you work.</li><li><strong>Weeks without supervision.</strong> Where a board asks for supervision every week, a missed week can cost you the hours of that week.</li></ul></section>
+<section class="doc-section"><h2>Keep the count on your iPhone</h2><p>Clinical Hours Log updates this date for you, based on your last 8 weeks.</p><p><a class="btn btn-primary" href="https://apps.apple.com/app/id6842353155?pt=129851323&amp;ct=guide-calc&amp;mt=8">Download on the App Store</a></p></section>
+<section class="doc-section"><h2>Common questions</h2><h3>How many hours a week is realistic?</h3><p>It depends on your caseload. Use the average of your last two months, because a single busy week makes the date look too early.</p><h3>Does the calculator save my numbers?</h3><p>No. It runs in your browser. Nothing is sent or stored, so note the date if you want to compare it later.</p></section>
+<section class="doc-section"><h2>Related guides</h2><ul><li><a href="/clinical-hours-log/hours/">Hours by license</a></li><li><a href="/clinical-hours-log/template/">Free log template</a></li><li><a href="/clinical-hours-log/bbs-weekly-log/">BBS weekly log, column by column</a></li><li><a href="/clinical-hours-log/supervision-hours-tracker/">Supervision hours tracker: app or spreadsheet</a></li></ul></section>
 </main>
 
 <footer class="site-footer">
 <div class="wrap">
-<span>We Code Future, Cumhur Çetinkaya'nın bağımsız geliştirici olarak kullandığı stüdyo adıdır. / We Code Future is the studio name of independent developer Cumhur Çetinkaya. © 2026</span>
+<span>We Code Future is the studio name of independent developer Cumhur Çetinkaya. © 2026</span>
+<span class="foot-links"><a href="/clinical-hours-log/">Clinical Hours Log</a><a href="/clinical-hours-log/support/#en">Support</a><a href="/clinical-hours-log/privacy/#en">Privacy</a></span>
 <a class="mono" href="mailto:destek@wecodefuture.net">destek@wecodefuture.net</a>
 </div>
 </footer>
