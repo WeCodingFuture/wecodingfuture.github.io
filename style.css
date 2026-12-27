@@ -76,7 +76,6 @@ img,svg{display:block;max-width:100%}
 /* Home: hero and the four pillars */
 .hero{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-top:40px;padding-bottom:44px}
 .eyebrow{font-family:var(--mono);font-size:14px;color:var(--accent)}
-.hero .eyebrow{grid-column:1/-1}
 .hero h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,70px);line-height:1.02;letter-spacing:-.035em}
 .hero h1 span{display:block;color:var(--accent)}
 .lead{margin:0;font-size:19px;line-height:1.6;color:var(--muted);max-width:600px}
@@ -84,10 +83,7 @@ img,svg{display:block;max-width:100%}
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end;padding-bottom:96px}
 .pillar{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;height:500px;overflow:hidden;border-radius:32px;padding:22px 18px 0;background:var(--pc);color:var(--pc-ink)}
 .pillar:hover{color:var(--pc-ink)}
-.pillar:nth-child(2){height:460px}
-.pillar:nth-child(3){height:540px}
-.pillar:nth-child(4){height:480px}
-.pillar-name{display:flex;align-items:center;gap:10px;align-self:stretch;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.2;position:relative;z-index:1}
+.pillar-name{display:flex;align-items:center;gap:10px;align-self:stretch;min-height:44px;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.2;position:relative;z-index:1}
 .pillar-name img{width:40px;height:40px;border-radius:10px;flex:none}
 .pillar .phone{--w:min(234px,17.4vw);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .pillar:hover .phone{transform:translateY(-14px)}
@@ -276,9 +272,6 @@ img,svg{display:block;max-width:100%}
   .stage-shots .phone + .phone{display:none}
   .show{padding:36px 32px 0}
   .pillar{height:410px}
-  .pillar:nth-child(2){height:380px}
-  .pillar:nth-child(3){height:440px}
-  .pillar:nth-child(4){height:395px}
   .show-wide{gap:28px}
   .show.t-medya .phone:nth-child(3){display:none}
   .show.t-kira .phone{--w:250px}
@@ -293,7 +286,7 @@ img,svg{display:block;max-width:100%}
   .tile-flip .shot{align-items:flex-start;height:496px;margin:auto 0 0}
   .hero{grid-template-columns:minmax(0,1fr)}
   .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pillar,.pillar:nth-child(n){height:380px}
+  .pillar{height:380px}
   .pillar .phone{--w:min(230px,36vw)}
   .stage-in,.show-wide,.show.t-medya{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}
   .stage-text{padding:36px 0 32px}
@@ -321,7 +314,7 @@ img,svg{display:block;max-width:100%}
   .hero h1{font-size:clamp(36px,11vw,46px)}
   .lead{font-size:17px}
   .pillars{gap:10px;padding-bottom:64px}
-  .pillar,.pillar:nth-child(n){height:270px;border-radius:24px;padding:14px 12px 0;gap:14px}
+  .pillar{height:270px;border-radius:24px;padding:14px 12px 0;gap:14px}
   .pillar-name{font-size:14.5px;gap:8px}
   .pillar-name img{width:32px;height:32px;border-radius:8px}
   .products,.tools{padding-bottom:64px}
